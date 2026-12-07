@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prem Nayak | Mechanical Engineering Portfolio</title>
+<meta name="claude:search" content="A mechanical engineering portfolio website for a McMaster University student. It covers an industry design internship at an HVAC damper manufacturer with CAD renders and shop photos, plus project write-ups with spinnable 3D CAD models, videos, FEA results and test data. Styled like a clean engineering drawing sheet with a dark 3D viewer.">
+<meta name="description" content="Mechanical engineering portfolio of Prem Nayak, McMaster University. Sheet metal design at BRISK Mfg., CAD, FEA and hackathon projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, factual, like a checked drawing package. Work speaks first.
+   IDEA: a drawing sheet. Fine grid paper, title-block rules, part callouts.
+   PICTURE: a live, spinnable CAD model in a dark viewer, the same viewer used across projects.
+   COLOUR and TYPE: white paper, blue-black ink, one safety orange accent; Archivo for titles, Inter for text.
+   LAYOUT: hero with the jet engine model, BRISK as the lead section, then one sheet per project. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#0f1418);--paper:light-dark(#ffffff,#161d23);--ink:light-dark(#13242e,#e6edf2);--mute:light-dark(#566872,#9aabb6);--line:light-dark(#d5dee4,#2a363f);--grid:light-dark(#eef3f6,#141b20);--acc:#e4572e;--acc-ink:light-dark(#b93d18,#ff8a63);--view:#14181d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--acc-ink)}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,6vw,88px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font:800 18px Archivo,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--acc)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--grid);outline:none}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Prem Nayak<span>.</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#brisk">BRISK Mfg.</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--paper) linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-blend-mode:normal;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(32px,5vw,72px)}
+.hero h1{font-size:clamp(44px,6.4vw,76px);font-weight:800;letter-spacing:-.01em}
+.hero .lede{font-size:18px;color:var(--ink);margin-top:18px}
+.facts{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{font-weight:600;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.facts li{grid-template-columns:7.5em 1fr}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Prem Nayak</h1>
+      <p class="lede">Mechanical engineering student at McMaster University. I design sheet metal products for production, and I learn fastest by building things and fixing what doesn't work.</p>
+      <ul class="facts">
+        <li><b>School</b><span>McMaster University, B.Eng. Mechanical (Co-op), CGPA 3.9/4.0</span></li>
+        <li><b>Industry</b><span>Mechanical Design Engineering Intern, BRISK Mfg. Inc.</span></li>
+        <li><b>Next</b><span>Manufacturing Engineering Co-op, Rockwell Automation, from January 2027</span></li>
+        <li><b>Tools</b><span>SolidWorks, Autodesk Inventor, AutoCAD, ANSYS, MATLAB, Python</span></li>
+      </ul>
+      <div class="btns">
+        <a class="btn solid" href="#brisk">See my BRISK work</a>
+        <a class="btn" href="#projects">Projects</a>
+      </div>
+    </div>
+    <div class="viewer tall" data-model="index.html" data-poster="assets/img/jet-poster.jpg" data-label="Turbofan engine model"></div>
+  </div>
+</section>
+
+<style>
+.viewer{position:relative;background:radial-gradient(circle at center,#2c353f 0%,var(--view) 100%);border-radius:12px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 32px -16px rgba(10,20,30,.45)}
+.viewer.tall{aspect-ratio:5/4}
+.viewer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.viewer .tag{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.viewer .tag span,.viewer .tag a{font-size:13px;font-weight:500;color:#e6edf2;background:rgba(10,14,18,.72);padding:6px 10px;border-radius:6px;text-decoration:none}
+.viewer .tag a{background:var(--acc);color:#fff}
+.viewer .tag a:focus-visible{outline:2px solid #fff}
+.viewer.empty{display:grid;place-items:center;color:#9aabb6;font-size:15px}
+</style>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.head .meta{font-size:15px;color:var(--mute);text-align:right}
+@media(max-width:600px){.head{grid-template-columns:1fr}.head .meta{text-align:left}}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start;margin-bottom:36px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat strong{display:block;font:800 clamp(30px,4vw,40px)/1 Archivo,sans-serif;color:var(--acc-ink)}
+.stat span{font-size:14px;color:var(--mute);display:block;margin-top:6px;line-height:1.4}
+.photo-me{border-radius:10px;overflow:hidden;grid-column:1/-1}
+.photo-me img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.list{margin:0 0 14px;padding-left:20px;max-width:68ch}
+.list li{margin-bottom:6px}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+.sheet{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,3vw,40px);padding:28px 0;border-top:1px solid var(--line)}
+.sheet .no{font:700 14px Archivo,sans-serif;color:var(--acc-ink);display:block;margin-bottom:6px}
+.sheet p{font-size:16px}
+.sheet .tools{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.sheet{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;align-items:start;grid-auto-flow:row dense}
+.gal.big{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gal figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.gal button{all:unset;cursor:zoom-in;display:block;background:#fff}
+.gal button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.gal img.cover{object-fit:cover}
+.gal figcaption{font-size:13px;color:var(--mute);padding:8px 10px;line-height:1.35;border-top:1px solid var(--line)}
+.gal .wide{grid-column:span 2}
+@media(max-width:600px){.gal .wide{grid-column:auto}}
+</style>
+<section class="band" id="brisk">
+  <div class="wrap">
+    <div class="head">
+      <h2>BRISK Mfg. Inc.</h2>
+      <div class="meta">Mechanical Design Engineering Intern<br>Mississauga, ON &middot; May 2026 to present</div>
+    </div>
+
+    <div class="intro">
+      <div>
+        <p>BRISK is a small HVAC manufacturer that builds dampers, louvers and related air handling products. It is ISO 9001 certified and makes UL 555, AMCA and CSA certified products. I model parts in SolidWorks, make the drawings, and work with the production team as they get cut, bent and welded. Seeing my parts on the floor tells me quickly whether a design was any good.</p>
+        <ul class="list">
+          <li>Redesigned the sheet metal parts of a UL listed fire damper, cutting unit cost from about $30 to $26.</li>
+          <li>Cut sheet metal waste by about 15% through better nesting and fewer, simpler parts.</li>
+          <li>Given design control over a $500,000 order, covering both the product design and the production plan.</li>
+          <li>When the rolling machine was too slow to form a 2 inch radius, designed a 2 inch punch and die so the press brake could form it instead.</li>
+          <li>Applied GD&amp;T and tolerance stack-ups to dies and punches so parts fit the same way every run.</li>
+        </ul>
+        <p class="tools" style="color:var(--mute);font-size:14px">SolidWorks sheet metal &middot; drawings &middot; GD&amp;T &middot; laser cutting &middot; press brake &middot; welding</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>13%</strong><span>lower unit cost on a UL listed fire damper redesign</span></div>
+        <div class="stat"><strong>15%</strong><span>less sheet metal waste from DFM changes</span></div>
+        <figure class="photo-me" style="margin:0"><img src="assets/img/brisk-welding.jpg" alt="Prem in the BRISK welding bay holding a welded part" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Shop fixture</span>
+        <h3>Forklift protection barrier</h3>
+        <p>Forklifts kept coming close to the laser cutter's sensors, so I was asked to make a barrier that would take the hit instead. I modeled it in SolidWorks as a folded steel post on a bolt-down base plate, nested the blanks for the laser cutter, and welded it together.</p>
+      </div>
+      <div class="gal">
+        <figure class="wide"><button data-full="assets/img/forklift-final.jpg"><img class="cover" src="assets/img/forklift-final.jpg" alt="Finished welded forklift barrier" loading="lazy" decoding="async"></button><figcaption>Finished barrier</figcaption></figure>
+        <figure><button data-full="assets/img/forklift-cad.jpg"><img src="assets/img/forklift-cad.jpg" alt="SolidWorks model of the barrier" loading="lazy" decoding="async"></button><figcaption>SolidWorks model</figcaption></figure>
+        <figure><button data-full="assets/img/forklift-nest.jpg"><img class="cover" src="assets/img/forklift-nest.jpg" alt="Laser nest on screen" loading="lazy" decoding="async"></button><figcaption>Laser nest</figcaption></figure>
+        <figure><button data-full="assets/img/forklift-cut.jpg"><img class="cover" src="assets/img/forklift-cut.jpg" alt="Laser cut blanks" loading="lazy" decoding="async"></button><figcaption>Cut blanks</figcaption></figure>
+        <figure><button data-full="assets/img/forklift-weld.jpg"><img class="cover" src="assets/img/forklift-weld.jpg" alt="Welded base joint" loading="lazy" decoding="async"></button><figcaption>Base welds</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Product model</span>
+        <h3>6 inch CFS damper</h3>
+        <p>I built a full SolidWorks model of a 6 inch CFS damper in three stages. First the individual sheet metal brackets and linkage parts, then the actuator and linkage subassembly, and finally the complete damper with its blade and shaft.</p>
+      </div>
+      <div class="gal">
+        <figure class="wide"><button data-full="assets/img/cfs-assembly.jpg"><img src="assets/img/cfs-assembly.jpg" alt="Complete 6 inch damper model" loading="lazy" decoding="async"></button><figcaption>Complete damper</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-part1.jpg"><img src="assets/img/cfs-part1.jpg" alt="Sheet metal bracket" loading="lazy" decoding="async"></button><figcaption>Step 1: brackets</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-part2.jpg"><img src="assets/img/cfs-part2.jpg" alt="Linkage part" loading="lazy" decoding="async"></button><figcaption>Step 1: linkage</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-part3.jpg"><img src="assets/img/cfs-part3.jpg" alt="Sheet metal bracket" loading="lazy" decoding="async"></button><figcaption>Step 1: brackets</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-part5.jpg"><img src="assets/img/cfs-part5.jpg" alt="Sheet metal bracket" loading="lazy" decoding="async"></button><figcaption>Step 1: brackets</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-step2.jpg"><img src="assets/img/cfs-step2.jpg" alt="Actuator subassembly" loading="lazy" decoding="async"></button><figcaption>Step 2: subassembly</figcaption></figure>
+        <figure class="wide"><button data-full="assets/img/cfs-step3.jpg"><img src="assets/img/cfs-step3.jpg" alt="Full damper section view" loading="lazy" decoding="async"></button><figcaption>Step 3: full assembly</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Production product</span>
+        <h3>Industrial control dampers</h3>
+        <p>Models for two control damper sizes, 31.5 x 19.75 in and 30 x 24 in, with the blades, frame and external linkage. These went to the floor and were built in the shop.</p>
+      </div>
+      <div class="gal">
+        <figure><button data-full="assets/img/icd-a-closed.jpg"><img src="assets/img/icd-a-closed.jpg" alt="31.5 by 19.75 damper, blades closed" loading="lazy" decoding="async"></button><figcaption>31.5 x 19.75, closed</figcaption></figure>
+        <figure><button data-full="assets/img/icd-a-open.jpg"><img src="assets/img/icd-a-open.jpg" alt="31.5 by 19.75 damper, blades open" loading="lazy" decoding="async"></button><figcaption>31.5 x 19.75, open</figcaption></figure>
+        <figure><button data-full="assets/img/icd-b-closed.jpg"><img src="assets/img/icd-b-closed.jpg" alt="30 by 24 damper, blades closed" loading="lazy" decoding="async"></button><figcaption>30 x 24, closed</figcaption></figure>
+        <figure><button data-full="assets/img/icd-b-open.jpg"><img src="assets/img/icd-b-open.jpg" alt="30 by 24 damper, blades open" loading="lazy" decoding="async"></button><figcaption>30 x 24, open</figcaption></figure>
+        <figure><button data-full="assets/img/icd-photo1.jpg"><img class="cover" src="assets/img/icd-photo1.jpg" alt="Built damper in the shop" loading="lazy" decoding="async"></button><figcaption>Built in the shop</figcaption></figure>
+        <figure><button data-full="assets/img/icd-photo2.jpg"><img class="cover" src="assets/img/icd-photo2.jpg" alt="Built damper, blades open" loading="lazy" decoding="async"></button><figcaption>Built in the shop</figcaption></figure>
+        <figure><button data-full="assets/img/icd-photo3.jpg"><img class="cover" src="assets/img/icd-photo3.jpg" alt="Built damper with vertical blades" loading="lazy" decoding="async"></button><figcaption>Built in the shop</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Louvers, hoods and housings</span>
+        <h3>Louver, weatherhood and silencer designs</h3>
+        <p>Sheet metal designs for a louver section, a weatherhood and a silencer housing, including the flat pattern used to cut the silencer wrap. I also produced louver drawings in three sizes: 24 x 24, 36 x 27 and 47 x 32 in.</p>
+      </div>
+      <div class="gal">
+        <figure><button data-full="assets/img/louver-blades.jpg"><img src="assets/img/louver-blades.jpg" alt="Louver section with angled blades" loading="lazy" decoding="async"></button><figcaption>Louver section</figcaption></figure>
+        <figure><button data-full="assets/img/louver-box.jpg"><img src="assets/img/louver-box.jpg" alt="Louver housing" loading="lazy" decoding="async"></button><figcaption>Louver housing</figcaption></figure>
+        <figure><button data-full="assets/img/weatherhood.jpg"><img src="assets/img/weatherhood.jpg" alt="Weatherhood model" loading="lazy" decoding="async"></button><figcaption>Weatherhood</figcaption></figure>
+        <figure><button data-full="assets/img/silencer.jpg"><img src="assets/img/silencer.jpg" alt="Silencer housing" loading="lazy" decoding="async"></button><figcaption>Silencer housing</figcaption></figure>
+        <figure><button data-full="assets/img/silencer-flat.jpg"><img src="assets/img/silencer-flat.jpg" alt="Silencer flat pattern" loading="lazy" decoding="async"></button><figcaption>Silencer flat pattern</figcaption></figure>
+        <figure class="wide"><button data-full="assets/img/louver-dwg.jpg"><img src="assets/img/louver-dwg.jpg" alt="Louver drawing, 47 by 32 inch" loading="lazy" decoding="async"></button><figcaption>Louver drawing, 47 x 32 in</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Small parts and tooling</span>
+        <h3>Brackets, panel lock and drilling jigs</h3>
+        <p>Smaller jobs that came up day to day: brackets for mounting a screen, a fully dimensioned drawing for a ceiling access panel lock in mild steel, and bent sheet metal drilling jigs so louver holes land in the same place on every part.</p>
+      </div>
+      <div class="gal">
+        <figure><button data-full="assets/img/panel-lock.jpg"><img src="assets/img/panel-lock.jpg" alt="Panel lock model" loading="lazy" decoding="async"></button><figcaption>Panel lock model</figcaption></figure>
+        <figure class="wide"><button data-full="assets/img/panel-lock-dwg.jpg"><img src="assets/img/panel-lock-dwg.jpg" alt="Panel lock drawing" loading="lazy" decoding="async"></button><figcaption>Panel lock drawing</figcaption></figure>
+        <figure><button data-full="assets/img/screen-brackets.jpg"><img src="assets/img/screen-brackets.jpg" alt="Screen mounting brackets" loading="lazy" decoding="async"></button><figcaption>Screen brackets</figcaption></figure>
+        <figure><button data-full="assets/img/jig-cad.jpg"><img class="cover" src="assets/img/jig-cad.jpg" alt="Drilling jig on a louver" loading="lazy" decoding="async"></button><figcaption>Jig on louver</figcaption></figure>
+        <figure><button data-full="assets/img/jig-model.jpg"><img class="cover" src="assets/img/jig-model.jpg" alt="Drilling jig model" loading="lazy" decoding="async"></button><figcaption>Jig model</figcaption></figure>
+        <figure><button data-full="assets/img/jig-part.jpg"><img class="cover" src="assets/img/jig-part.jpg" alt="Finished drilling jig" loading="lazy" decoding="async"></button><figcaption>Finished jig</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#projects{background:var(--paper);border-top:1px solid var(--line)}
+.index{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 12px}
+.index a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
+.index a:hover,.index a:focus-visible{border-color:var(--ink);outline:none}
+.proj{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line);align-items:start}
+.proj:nth-of-type(even) .media{order:-1}
+.proj .kicker{font-size:14px;color:var(--mute);margin:8px 0 16px}
+.proj h4{font:700 16px Archivo,sans-serif;margin:18px 0 6px}
+.media{display:grid;gap:12px}
+.media video{width:100%;border-radius:10px;background:var(--view);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:13px;background:var(--grid);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+.cap{font-size:13px;color:var(--mute);margin-top:-4px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .media{order:0}}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <div class="meta">Drag any model to rotate it</div>
+    </div>
+    <nav class="index" aria-label="Projects">
+      <a href="#jet">Turbofan engine</a>
+      <a href="#opener">Bottle opener</a>
+      <a href="#pathforge">PathForge</a>
+      <a href="#floorjack">Floor jack</a>
+      <a href="#effector">Robotic end effector</a>
+      <a href="#autovlog">AutoVlog</a>
+    </nav>
+
+    <article class="proj" id="jet">
+      <div>
+        <h3>Turbofan engine model</h3>
+        <p class="kicker">Personal project &middot; SolidWorks &middot; November 2026</p>
+        <h4>Why</h4>
+        <p>I wanted to understand how the parts of a turbofan work together to make thrust, and reading about it only got me so far. Modeling one meant I had to figure out where every stage sits and how it connects to the next. I did it at home in my own time, partly to learn the engine and partly to keep my CAD skills sharp.</p>
+        <h4>How</h4>
+        <p>I modeled the fan, compressor stages, combustor and turbine sections. Video teardowns and other references showed me how real engines are laid out and put together, and I refined the model as I learned more. The animation shows the fan and compressors spinning relative to the intake.</p>
+        <h4>Result</h4>
+        <p>I got much better at building and organizing large assemblies, and I came away with a clearer picture of how a turbofan fits together as one system.</p>
+        <div class="chips"><span>Large assemblies</span><span>Animation</span><span>Exploded views</span></div>
+      </div>
+      <div class="media">
+        <video src="assets/video/jet-rotate.mp4" poster="assets/img/jet-rotate-poster.jpg" autoplay muted loop playsinline aria-label="Turbofan model rotating"></video>
+        <video src="assets/video/jet-exploded.mp4" poster="assets/img/jet-exploded-poster.jpg" autoplay muted loop playsinline aria-label="Turbofan exploded view"></video>
+        <p class="cap">Fan and compressor rotation, and the exploded assembly. The spinnable model is at the top of this page.</p>
+      </div>
+    </article>
+
+    <article class="proj" id="opener">
+      <div>
+        <h3>Topology-optimized bottle opener</h3>
+        <p class="kicker">Individual course design project &middot; SolidWorks, ANSYS, 3D printing &middot; Fall 2026</p>
+        <p>The brief was a 3D printed opener scored on force to reach 2 N&middot;m, weight, size and comfort. Force counted double, so I kept a long lever with about 150 mm from the cap centre to the push point. My first plan held the cap with a ring and an M3 clamp screw. In the final part I cut a pocket from the supplied cap model so the opener grips the ridges directly. That removed the screw and nut and made it one piece. It never slipped in 10 trials.</p>
+        <h4>FEA and topology optimization</h4>
+        <p>I started FEA from a solid block so the optimizer had extra material to remove. All runs used 16 N at the push face, 20% above the required torque.</p>
+        <table>
+          <thead><tr><th>Model</th><th class="n">Peak stress</th><th class="n">Safety factor</th></tr></thead>
+          <tbody>
+            <tr><td>Solid block</td><td class="n">1.10 MPa</td><td class="n">41</td></tr>
+            <tr><td>Topology result 1</td><td class="n">1.12 MPa</td><td class="n">40</td></tr>
+            <tr><td>Topology result 2 (printed)</td><td class="n">2.35 MPa</td><td class="n">19</td></tr>
+          </tbody>
+        </table>
+        <h4>Testing</h4>
+        <p>Across 10 trials it needed 13.71 N on average (standard deviation 0.16 N), 6% less than the class average, and it weighs 19 g against a 23.26 g average. The measured force came out 2.8% above my hand calculation. Using each trial's recorded torque, the effective lever arm was 151 mm, within 1% of the design, so the gap came from the tester triggering slightly late. The part lost marks on size (171.5 mm). I worked out that shortening the lever to 142 mm keeps the force under the scoring cap while lifting the projected score from 4.37 to 4.40 out of 5, and I'd fillet the edges to fix the comfort feedback.</p>
+        <div class="chips"><span>FEA</span><span>Topology optimization</span><span>Hand calcs</span><span>Test data</span></div>
+      </div>
+      <div class="media">
+        <div class="gal big">
+          <figure><button data-full="assets/img/bo-topo.jpg"><img src="assets/img/bo-topo.jpg" alt="Topology study, kept versus removed material" loading="lazy" decoding="async"></button><figcaption>Second topology study: yellow kept, blue removed</figcaption></figure>
+          <figure><button data-full="assets/img/bo-fea-final.jpg"><img src="assets/img/bo-fea-final.jpg" alt="FEA of the printed design" loading="lazy" decoding="async"></button><figcaption>FEA of the printed design, peak 2.35 MPa</figcaption></figure>
+          <figure><button data-full="assets/img/bo-fea-block.jpg"><img src="assets/img/bo-fea-block.jpg" alt="FEA of the solid block" loading="lazy" decoding="async"></button><figcaption>Starting block, peak 1.10 MPa</figcaption></figure>
+          <figure><button data-full="assets/img/bo-cad1.jpg"><img src="assets/img/bo-cad1.jpg" alt="First CAD concept" loading="lazy" decoding="async"></button><figcaption>First CAD concept</figcaption></figure>
+          <figure><button data-full="assets/img/bo-tests.jpg"><img src="assets/img/bo-tests.jpg" alt="Force and torque over 10 trials" loading="lazy" decoding="async"></button><figcaption>Force at the 2 N&middot;m beep, 10 trials</figcaption></figure>
+          <figure><button data-full="assets/img/bo-compare.jpg"><img src="assets/img/bo-compare.jpg" alt="Comparison to class average" loading="lazy" decoding="async"></button><figcaption>Compared to the class average</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="pathforge">
+      <div>
+        <h3>PathForge</h3>
+        <p class="kicker">MDL CAD Designathon 2026 &middot; Team of 4 &middot; SolidWorks, Inventor &middot; January 2026</p>
+        <p>Heavy snowstorms can leave people stuck even after the path is shoveled, and students have missed exams because the snow was too deep to walk through. PathForge is a shovel that converts into two snowshoes in under 60 seconds, so one tool clears the snow and then gets you across it.</p>
+        <p>The design uses a telescoping handle and a split blade, with quick-release locks that work with gloves on. I modeled the telescoping handle and locking mechanisms in SolidWorks. The hard part was getting the locks secure enough to trust while still easy to work in the cold, which took several rounds. The final concept comes in under 4 lb.</p>
+        <div class="chips"><span>Mechanisms</span><span>Design for extreme cold</span><span>Hackathon</span></div>
+        <p style="margin-top:16px"><a href="https://devpost.com/software/the-ice-wizard">Devpost write-up</a></p>
+      </div>
+      <div class="media">
+        <div class="viewer" data-model="pathforge.html" data-poster="assets/img/pathforge-exploded-poster.jpg" data-label="PathForge model"></div>
+        <video src="assets/video/pathforge-exploded.mp4" poster="assets/img/pathforge-exploded-poster.jpg" autoplay muted loop playsinline aria-label="PathForge assembly animation"></video>
+      </div>
+    </article>
+
+    <article class="proj" id="floorjack">
+      <div>
+        <h3>Floor jack assembly</h3>
+        <p class="kicker">Personal project &middot; SolidWorks &middot; April 2026</p>
+        <p>I used Autodesk Inventor at school, but BRISK runs SolidWorks. Before starting there I modeled a full floor jack to move my workflow over to SolidWorks and get comfortable with how it handles parts, assemblies and mates.</p>
+        <p>Along with the usual solid features, I used surface modeling for the shaped parts, and set up the assembly with motion mates so the mechanism moves the way a real jack does.</p>
+        <div class="chips"><span>Surfacing</span><span>Motion mates</span><span>Inventor to SolidWorks</span></div>
+      </div>
+      <div class="media">
+        <div class="viewer" data-model="floorjack1.html" data-poster="assets/img/floorjack-poster.jpg" data-label="Floor jack model"></div>
+        <video src="assets/video/floorjack.mp4" poster="assets/img/floorjack-poster.jpg" autoplay muted loop playsinline aria-label="Floor jack motion study"></video>
+      </div>
+    </article>
+
+    <article class="proj" id="effector">
+      <div>
+        <h3>Robotic end effector for container sorting</h3>
+        <p class="kicker">ENGINEER 1P13 cornerstone design project &middot; Team &middot; Inventor, Python, 3D printing &middot; September to December 2025</p>
+        <p>Our team built a system to sort containers with a target of 20 containers per minute. I designed the gear train that drives the end effector and modeled the end effector itself in Inventor, using parametric dimensions so I could change sizes fast between prints.</p>
+        <p>The first printed parts bound up and didn't line up. I adjusted tolerances for the printer, fixed interference between parts and reprinted until the gears meshed cleanly and the motion repeated. I also wrote the Python order processing logic, reading order data from CSV files so the software matched the timing of the mechanism.</p>
+        <div class="chips"><span>Gear trains</span><span>Tolerancing for 3D printing</span><span>Python</span></div>
+      </div>
+      <div class="media">
+        <div class="viewer" data-model="endeffector.html" data-label="End effector model"></div>
+      </div>
+    </article>
+
+    <article class="proj" id="autovlog">
+      <div>
+        <h3>AutoVlog</h3>
+        <p class="kicker">MakeUofT 2026 &middot; Team of 3 &middot; Arduino, ESP32-CAM &middot; February 2026</p>
+        <p>A rover that films you hands-free. IR sensors track which way you move and ultrasonic sensors hold a steady filming distance, stop it if you get too close and steer it around obstacles. An Arduino drives the motors through an H-bridge, a servo scans when it has lost you, and an ESP32-CAM handles video. All the tracking is our own logic, with no trained models.</p>
+        <p>Most of the work was hardware debugging: noise and crosstalk between the IR and ultrasonic readings, the rover oscillating when both IR sensors read about the same, and loose connections under motion. I reinforced the soldered joints and reworked the layout until it tracked reliably. Our planned 3D printed camera mount didn't work out in time, so we used a simpler fix.</p>
+        <div class="chips"><span>Sensor integration</span><span>Soldering</span><span>Debugging</span><span>Hackathon</span></div>
+        <p style="margin-top:16px"><a href="https://devpost.com/software/autovlog">Devpost write-up</a> &middot; <a href="https://www.youtube.com/watch?v=fpFWbVz6vsU">Demo video</a></p>
+      </div>
+      <div class="media">
+        <div class="yt" data-id="fpFWbVz6vsU" data-poster="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/004/327/676/datas/original.jpeg"></div>
+        <div class="gal">
+          <figure><button data-full="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/004/327/680/datas/original.jpeg"><img class="cover" src="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/004/327/680/datas/gallery.jpg" alt="AutoVlog rover" loading="lazy" decoding="async"></button><figcaption>The rover</figcaption></figure>
+          <figure><button data-full="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/004/327/681/datas/original.jpeg"><img class="cover" src="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/004/327/681/datas/gallery.jpg" alt="AutoVlog wiring" loading="lazy" decoding="async"></button><figcaption>Build</figcaption></figure>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.yt{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--view)}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.yt a{position:absolute;inset:auto auto 12px 12px;background:var(--acc);color:#fff;font-weight:600;font-size:14px;padding:8px 12px;border-radius:6px;text-decoration:none}
+.foot{background:var(--ink);color:var(--bg)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-top:56px;padding-bottom:56px}
+.foot h2{color:var(--bg)}
+.foot p{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.foot a{color:var(--bg)}
+.links{display:grid;gap:8px;font-size:16px}
+.links a{min-height:32px}
+@media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+dialog::backdrop{background:rgba(8,12,16,.86)}
+dialog img{max-width:100%;max-height:88vh;border-radius:8px;background:#fff;margin:auto}
+dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#13242e;font-size:22px;cursor:pointer}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk</h2>
+      <p style="margin-top:12px">I'm looking for mechanical design and manufacturing roles where the parts actually get built.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:nayakp4@mcmaster.ca">nayakp4@mcmaster.ca</a>
+      <a href="https://www.linkedin.com/in/prem4nayak">linkedin.com/in/prem4nayak</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Enlarged image"><button type="button" aria-label="Close">&times;</button><img alt=""></dialog>
+
+<script>
+{
+  const BASE = 'https://mailforpremnayak-create.github.io/3d-models/';
+  // Live embeds only run where the browser allows them (GitHub Pages, local preview).
+  const live = /github\.io$|^localhost$|^127\./.test(location.hostname) || location.protocol === 'file:';
+
+  const loadViewer = v => {
+    if (v.dataset.done) return; v.dataset.done = 1;
+    const f = document.createElement('iframe');
+    f.src = BASE + v.dataset.model; f.title = v.dataset.label; f.loading = 'lazy';
+    f.setAttribute('allow', 'fullscreen; xr-spatial-tracking');
+    v.insertBefore(f, v.querySelector('.tag'));
+  };
+
+  document.querySelectorAll('.viewer').forEach(v => {
+    const label = v.dataset.label;
+    if (v.dataset.poster) { const i = new Image(); i.src = v.dataset.poster; i.alt = label; v.appendChild(i); }
+    else if (!live) { v.classList.add('empty'); v.append(label); }
+    const tag = document.createElement('div'); tag.className = 'tag';
+    const s = document.createElement('span'); s.textContent = live ? 'Drag to rotate, scroll to zoom' : label;
+    const a = document.createElement('a'); a.href = BASE + v.dataset.model; a.textContent = 'Open 3D model'; a.target = '_blank'; a.rel = 'noopener';
+    tag.append(s, a); v.appendChild(tag);
+  });
+
+  if (live) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { loadViewer(e.target); io.unobserve(e.target); } }), { rootMargin: '300px' });
+    document.querySelectorAll('.viewer').forEach(v => io.observe(v));
+  }
+
+  document.querySelectorAll('.yt').forEach(y => {
+    const id = y.dataset.id;
+    if (live) {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id; f.title = 'AutoVlog demo'; f.loading = 'lazy';
+      f.allow = 'accelerometer; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+      y.appendChild(f);
+    } else {
+      const i = new Image(); i.src = y.dataset.poster; i.alt = 'AutoVlog'; y.appendChild(i);
+      const a = document.createElement('a'); a.href = 'https://www.youtube.com/watch?v=' + id; a.textContent = 'Watch the demo'; y.appendChild(a);
+    }
+  });
+
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.gal button').forEach(b => b.addEventListener('click', () => {
+    lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt;
+    if (lb.showModal) lb.showModal();
+  }));
+  lb.querySelector('button').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  // Pause looping videos that are off screen to save battery.
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }));
+  document.querySelectorAll('video').forEach(v => vio.observe(v));
+}
+</script>
+</body>
+</html>
