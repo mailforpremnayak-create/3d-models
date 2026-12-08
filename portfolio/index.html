@@ -418,6 +418,10 @@ a.job:hover,a.job:focus-visible{box-shadow:inset 3px 0 0 var(--acc)}
 .gal.solo .wide{grid-column:auto}
 .gal figure.carmap img{aspect-ratio:16/9;object-fit:contain;background:#000}
 .gal figure.carmap button{background:#000}
+.plinks{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px}
+.plinks a{font-weight:600;font-size:15px;color:var(--acc-ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.plinks a::after{content:" \2197"}
+.plinks a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -758,7 +762,7 @@ a.job:hover,a.job:focus-visible{box-shadow:inset 3px 0 0 var(--acc)}
         <p>Heavy snowstorms can leave people stuck even after the path is shoveled, and students have missed exams because the snow was too deep to walk through. PathForge is a shovel that converts into two snowshoes in under 60 seconds, so one tool clears the snow and then gets you across it.</p>
         <p>The design uses a <b>telescoping handle</b> and a split blade, with <b>quick-release locks</b> that work with gloves on. I modeled the telescoping handle and locking mechanisms in <b>SolidWorks</b>. The hard part was getting the locks secure enough to trust while still easy to work in the cold, which took several rounds. The final concept comes in under 4 lb.</p>
         <div class="chips"><span>Mechanisms</span><span>Design for extreme cold</span><span>Hackathon</span></div>
-        <p style="margin-top:16px"><a href="https://devpost.com/software/the-ice-wizard" target="_blank" rel="noopener">Devpost write-up</a></p>
+        <div class="plinks"><a href="https://devpost.com/software/the-ice-wizard" target="_blank" rel="noopener">Devpost write-up</a></div>
       </div>
       <div class="media">
         <div class="viewer" data-model="pathforge.html" data-poster="assets/img/pathforge-exploded-poster.jpg" data-label="PathForge model"></div>
@@ -847,7 +851,7 @@ a.job:hover,a.job:focus-visible{box-shadow:inset 3px 0 0 var(--acc)}
       </div>
       <div class="media">
         <div class="gal big"><figure class="wide"><button data-full="assets/img/av-rover.jpg"><img class="cover" src="assets/img/av-rover.jpg" alt="AutoVlog rover with its ultrasonic and IR sensors" loading="lazy" decoding="async" style="aspect-ratio:3/4;object-position:50% 40%"></button><figcaption>The rover, with its ultrasonic and IR sensors up front</figcaption></figure></div>
-        <div class="btns"><a class="btn solid" href="https://www.youtube.com/watch?v=fpFWbVz6vsU" target="_blank" rel="noopener">Watch the demo</a><a class="btn" href="https://devpost.com/software/autovlog" target="_blank" rel="noopener">Devpost write-up</a></div>
+        <div class="plinks"><a href="https://www.youtube.com/watch?v=fpFWbVz6vsU" target="_blank" rel="noopener">Watch the demo</a><a href="https://devpost.com/software/autovlog" target="_blank" rel="noopener">Devpost write-up</a></div>
       </div>
     </div>
   </div>
@@ -1000,7 +1004,7 @@ a.job:hover,a.job:focus-visible{box-shadow:inset 3px 0 0 var(--acc)}
     if (pr.dataset.bal || innerWidth < 861) return;
     const text = pr.children[0], m = pr.querySelector(':scope > .media'); if (!m) return;
     pr.dataset.bal = 1;
-    m.querySelectorAll(':scope > .btns').forEach(x => text.appendChild(x));
+    m.querySelectorAll(':scope > .btns, :scope > .plinks').forEach(x => text.appendChild(x));
     const wrap = document.createElement('div'); wrap.className = 'gal below';
     const h = el => el.getBoundingClientRect().height;
     for (let i = 0; i < 20 && h(m) > h(text) + 150; i++) {
