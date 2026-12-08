@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prem Nayak | Mechanical Engineering Portfolio</title>
+<meta name="claude:search" content="A white, photo-led tabbed mechanical engineering portfolio with full-width header images, an overlay nav bar and a picture grid of projects with pill filters. A tabbed mechanical engineering portfolio for a university student, with About, Experience, Projects and Certifications tabs and a ranked certificate list that opens in a pop-up. Short one-line entries open into detail pages with CAD renders, shop photos, videos, FEA results and test data. Styled like a clean engineering drawing sheet on grid paper with one orange accent.">
+<meta name="description" content="Mechanical engineering portfolio of Prem Nayak, McMaster University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and factual, like a checked drawing package. One line per entry, depth one click away.
+   IDEA: a drawing set. Each tab is a sheet; the title block names it; detail pages are the callouts.
+   PICTURE: Prem in the shop beside the key numbers on Home; real CAD and shop photos on every card.
+   COLOUR and TYPE: white paper, blue-black ink, one safety orange accent; Archivo titles, Inter text.
+   LAYOUT: sticky tab bar; short card grids and a dated timeline; detail views with media beside text. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#0f1418);--paper:light-dark(#ffffff,#161d23);--ink:light-dark(#13242e,#e6edf2);--mute:light-dark(#566872,#9aabb6);--line:light-dark(#d5dee4,#2a363f);--grid:light-dark(#eef3f6,#141b20);--acc:#e4572e;--acc-ink:light-dark(#b93d18,#a9c8ea);--view:#14181d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--acc-ink)}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,5vw,72px) 0}
+.paper{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font:800 18px Archivo,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--acc)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}
+.tabs a:hover,.tabs a:focus-visible{background:var(--grid);outline:none}
+.tabs a[aria-current=page]{border-bottom-color:var(--acc);font-weight:600}
+@media(max-width:600px){.top .wrap{gap:0}.brand{width:100%;padding-top:10px}.tabs{margin:0 -8px}}
+
+/* title block heading */
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.head .meta{font-size:15px;color:var(--mute);text-align:right}
+@media(max-width:600px){.head{grid-template-columns:1fr}.head .meta{text-align:left}}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;margin-bottom:8px}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,76px);font-weight:800;letter-spacing:-.01em}
+.hero .sub{font:700 18px Archivo,sans-serif;color:var(--acc-ink);margin:0 0 10px}
+.hero .lede{font-size:18px;margin-top:10px}
+.about-h{font-size:22px;margin-top:22px;color:var(--mute)}
+.shot{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 12px 32px -16px rgba(10,20,30,.45)}
+.shot img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.shot figcaption{position:absolute;left:12px;bottom:12px;font-size:13px;color:#e6edf2;background:rgba(10,14,18,.72);padding:6px 10px;border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat strong{display:block;font:800 clamp(26px,3.4vw,36px)/1 Archivo,sans-serif;color:var(--acc-ink)}
+.stat span{font-size:14px;color:var(--mute);display:block;margin-top:6px;line-height:1.4}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.shot img{aspect-ratio:4/3}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(10,20,30,.5);outline:none;border-color:var(--ink)}
+.card .th{aspect-ratio:16/10;background:radial-gradient(circle at center,#2c353f 0%,var(--view) 100%);display:grid;place-items:center;overflow:hidden}
+.card .th img{width:100%;height:100%;object-fit:cover}
+.card .th img.fit{object-fit:contain}
+.card .th svg{width:46%;height:auto}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px}
+.card p{font-size:15px;color:var(--mute);margin:0}
+.card .more{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--acc-ink)}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--grid);border-radius:999px;padding:2px 10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 20px}
+.filters button{font:500 14px Inter,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* experience timeline */
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:11em minmax(0,1fr) 150px;gap:clamp(14px,3vw,32px);padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.job .when{font-size:14px;color:var(--mute);line-height:1.5}
+.job .when b{display:block;color:var(--ink);font-weight:600}
+.job h3{font-size:20px;margin-bottom:6px}
+.job h3 span{font-weight:500;color:var(--mute)}
+.job p{margin:0 0 6px}
+.job .ph{border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:var(--grid);display:grid;place-items:center}
+.job .ph img{width:100%;height:100%;object-fit:cover}
+.job .ph svg{width:56%}
+.job .next{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--acc);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}.job .ph{display:none}}
+
+/* certifications */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.cert{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cert svg{width:56px;height:56px}
+.cert h3{font-size:18px}
+.cert p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+
+/* detail pages */
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start;margin-bottom:36px}
+.intro .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.photo-me{border-radius:10px;overflow:hidden;grid-column:1/-1;margin:0}
+.photo-me img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.list{margin:0 0 14px;padding-left:20px;max-width:68ch}
+.list li{margin-bottom:6px}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+.sheet{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,3vw,40px);padding:28px 0;border-top:1px solid var(--line)}
+.sheet .no{font:700 14px Archivo,sans-serif;color:var(--acc-ink);display:block;margin-bottom:6px}
+@media(max-width:860px){.sheet{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;align-items:start;grid-auto-flow:row dense}
+.gal.big{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gal figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.gal button{all:unset;cursor:zoom-in;display:block;background:#fff}
+.gal button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.gal img.cover{object-fit:cover}
+.gal figcaption{font-size:13px;color:var(--mute);padding:8px 10px;line-height:1.35;border-top:1px solid var(--line)}
+.gal .wide{grid-column:span 2}
+@media(max-width:600px){.gal .wide{grid-column:auto}}
+.proj{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start}
+.proj h3{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.proj .kicker{font-size:14px;color:var(--mute);margin:8px 0 16px}
+.proj h4{font:700 16px Archivo,sans-serif;margin:18px 0 6px}
+.media{display:grid;gap:12px}
+.media video{width:100%;border-radius:10px;background:var(--view);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:13px;background:var(--grid);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+.cap{font-size:13px;color:var(--mute);margin-top:-4px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap}
+@media(max-width:860px){.proj{grid-template-columns:1fr}}
+.viewer{position:relative;background:radial-gradient(circle at center,#2c353f 0%,var(--view) 100%);border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.viewer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.viewer .tag{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.viewer .tag span,.viewer .tag a{font-size:13px;font-weight:500;color:#e6edf2;background:rgba(10,14,18,.72);padding:6px 10px;border-radius:6px;text-decoration:none}
+.viewer .tag a{background:var(--acc);color:#fff}
+.viewer.empty{display:grid;place-items:center;color:#9aabb6;font-size:15px}
+.viewer.empty svg{width:40%}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+
+/* formula bars */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:22px;background:var(--grid);border-radius:4px;overflow:hidden}
+.bar .fl{height:100%;background:var(--mute);border-radius:4px}
+.bar.balsa .fl{background:var(--acc)}
+.bar .v{text-align:right;white-space:nowrap;font-weight:600}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .tr{grid-column:1/-1;grid-row:2}}
+.scroll{overflow-x:auto}
+/* solidworks certs */
+.swcard{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;align-items:center;width:100%;background:var(--ink);color:var(--paper);border-radius:14px;padding:clamp(18px,3vw,28px);transition:transform .2s}
+.swcard:hover{transform:translateY(-3px)}
+.swcard:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.swcount strong{display:block;font:800 clamp(48px,7vw,72px)/1 Archivo,sans-serif;color:var(--acc)}
+.swcount span{font:700 18px/1.3 Archivo,sans-serif}
+.swlist{display:flex;flex-wrap:wrap;gap:6px}
+.swlist span{font-size:13px;border:1px solid color-mix(in srgb,var(--paper) 35%,transparent);border-radius:999px;padding:3px 10px}
+.swcard .more{grid-column:1/-1;font-weight:600;color:var(--acc)}
+@media(max-width:700px){.swcard{grid-template-columns:1fr}}
+#sw{width:min(720px,94vw);max-height:90vh;overflow:auto}
+.swbox{background:var(--paper);color:var(--ink);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.swhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.swhead h2{font-size:clamp(24px,3vw,32px)}
+#sw .swx{position:static;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--grid);color:var(--ink);font-size:22px;cursor:pointer}
+.swrank{list-style:none;margin:0;padding:0;counter-reset:r}
+.swrank li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.swrank li::before{content:counter(r);font:800 22px Archivo,sans-serif;color:var(--acc-ink);text-align:center}
+.swrank h3{font-size:17px}
+.swrank p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.swrank .lvl{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;margin-right:6px;background:var(--grid);border:1px solid var(--line)}
+.swrank .lvl.pro{background:var(--acc);color:#fff;border-color:var(--acc)}
+.swrank a{font-size:14px;font-weight:600;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:520px){.swrank li{grid-template-columns:32px minmax(0,1fr)}.swrank a{grid-column:2}}
+
+/* footer + lightbox */
+.foot{background:var(--ink);color:var(--bg)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-top:48px;padding-bottom:48px}
+.foot h2{color:var(--bg)}
+.foot p{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.foot a{color:var(--bg)}
+.links{display:grid;gap:8px}
+@media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+dialog::backdrop{background:rgba(8,12,16,.86)}
+dialog img{max-width:100%;max-height:88vh;border-radius:8px;background:#fff;margin:auto}
+dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#13242e;font-size:22px;cursor:pointer}
+.view{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== white restyle: photo banners, overlay nav, picture grid ===== */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#16222b;--mute:#5d6b74;--line:#e3e8ec;--grid:#f3f5f7;--acc:#1f4e79;--acc-ink:#1b4470}
+body{background:#fff}
+.paper{background:#fff!important}
+.top{position:fixed;left:0;right:0;background:transparent;backdrop-filter:none;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
+.top .brand,.top .tabs a{color:#fff}
+.top .tabs a[aria-current=page]{color:#a9c8ea;border-bottom-color:transparent}
+.top .tabs a:hover,.top .tabs a:focus-visible{background:rgba(255,255,255,.12)}
+.top.solid{background:rgba(255,255,255,.97);border-bottom-color:var(--line);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.top.solid .brand,.top.solid .tabs a{color:var(--ink)}
+.top.solid .tabs a[aria-current=page]{color:var(--acc)}
+.top.solid .tabs a:hover{background:var(--grid)}
+.view.band{padding-top:0}
+.banner{height:clamp(280px,42vh,440px);display:grid;place-items:center;text-align:center;color:#fff;background:#1b2630 center/cover no-repeat;margin-bottom:clamp(28px,4vw,48px);padding:60px 16px 0}
+.banner.short{height:clamp(220px,30vh,320px)}
+.banner h1{font-size:clamp(36px,6vw,64px);font-weight:800;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.banner p{margin:10px auto 0;font-size:18px;color:rgba(255,255,255,.88)}
+.lead-c{text-align:center;font-size:18px;margin:0 auto 22px;max-width:none}
+.filters button{background:#2a343b;color:#fff;border-color:#2a343b;text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:0;min-height:36px}
+.filters button[aria-pressed=true]{background:#8a949b;border-color:#8a949b;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;max-width:1000px;margin:0 auto}
+.tile{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at center,#2c353f 0%,#14181d 100%);color:#fff;text-decoration:none}
+.tile>img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.tile>img.fit{object-fit:contain;background:#fff}
+.tile>svg{position:absolute;inset:0;margin:auto;width:46%;height:auto}
+.tile .ov{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(8,12,16,.82));display:flex;flex-direction:column;gap:4px}
+.tile .ov b{font:700 18px Archivo,sans-serif}
+.tile .ds{font-size:14px;line-height:1.4;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s,opacity .3s}
+.tile .pill{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.tile:hover>img,.tile:focus-visible>img{transform:scale(1.05)}
+.tile:hover .ds,.tile:focus-visible .ds{max-height:5em;opacity:1}
+.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(min-width:861px){.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media(max-width:600px){.tabs a{font-size:14px;padding:0 10px}.hero .lede{font-size:17px}}
+.about-h{margin-top:0!important;font-size:clamp(28px,3.4vw,38px)!important;color:var(--ink)!important}
+.view[data-title] .head h2{display:none}
+.view[data-title] .head{grid-template-columns:1fr;border-bottom-width:1px}
+.view[data-title] .head .meta{text-align:left}
+.proj>div:first-child>h3:first-child{display:none}
+.swcard{background:#16222b}
+@media(max-width:600px){.banner{padding-top:110px}.top:not(.solid){background:linear-gradient(rgba(10,16,22,.5),transparent)}}
+
+/* polish pass */
+.tiles{grid-auto-rows:auto;align-items:stretch}
+.tile>img,.tile>img.fit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;transform:scale(var(--z,1))}
+.tile:hover>img,.tile:focus-visible>img{transform:scale(calc(var(--z,1) * 1.05))}
+.top:not(.solid) .tabs a:hover,.top:not(.solid) .tabs a:focus-visible{background:transparent;color:#ffb199}
+.top .tabs a{border-bottom:0}
+.foot{background:#f4f6f8;color:var(--ink);border-top:1px solid var(--line)}
+.foot h2{color:var(--ink)}
+.foot p{color:var(--mute)}
+.foot a{color:var(--acc-ink)}
+.swcard{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(10,20,30,.35)}
+.swlist span{border-color:var(--line);background:var(--grid)}
+.swcard:hover{border-color:var(--ink)}
+.cert{box-shadow:0 10px 30px -22px rgba(10,20,30,.35)}
+.job .ph{box-shadow:0 6px 18px -12px rgba(10,20,30,.4)}
+
+/* clickable experience rows */
+.tl>li{border-bottom:1px solid var(--line)}
+.tl .job{border-bottom:0;position:relative}
+a.job{color:var(--ink);text-decoration:none;margin:0 -16px;padding:22px 16px;border-radius:12px;transition:background .2s,box-shadow .2s,transform .2s}
+a.job:hover,a.job:focus-visible{background:#f6f8fa;box-shadow:inset 4px 0 0 var(--acc),0 10px 26px -18px rgba(10,20,30,.45);outline:none}
+a.job:focus-visible{box-shadow:inset 4px 0 0 var(--acc),0 0 0 3px var(--acc)}
+a.job:hover h3,a.job:focus-visible h3{color:var(--acc-ink)}
+a.job .ph img{transition:transform .35s}
+a.job:hover .ph img{transform:scale(1.07)}
+a.job .arrow{position:absolute;right:-28px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--acc);opacity:0;transition:opacity .2s,right .2s}
+a.job:hover .arrow,a.job:focus-visible .arrow{opacity:1;right:-8px}
+@media(max-width:760px){a.job{margin:0 -8px;padding:18px 8px}a.job .arrow{display:none}}
+.tile{transition:box-shadow .2s}
+.tile:hover{box-shadow:0 0 0 3px var(--acc),0 14px 30px -16px rgba(10,20,30,.5);z-index:1}
+
+/* home in the spirit of the reference */
+.banner.pic{height:auto;padding:0;display:block;background:#0b0f14;margin-bottom:0}
+.banner.pic img{width:100%;height:clamp(260px,34vw,560px);object-fit:cover;object-position:center}
+.home2{padding-top:clamp(28px,4vw,56px);border-top:0;align-items:start}
+.hi{font:300 clamp(21px,2.3vw,30px)/1.55 Inter,system-ui,sans-serif;max-width:none;margin:0 0 26px;color:var(--ink)}
+.btns.big .btn{min-height:50px;padding:0 24px;font-size:16px}
+.shot.me img{aspect-ratio:1/1;object-position:50% 25%}
+@media(min-width:861px){.home2{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+@media(max-width:600px){.banner.pic img{height:auto;aspect-ratio:2048/768;object-fit:cover}}
+
+/* home v3 */
+.home3{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(28px,4vw,48px)}
+.home3 h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:16px}
+.home3 h2::after{content:"";display:block;width:56px;height:4px;background:var(--acc);border-radius:0;margin-top:12px}
+.intro-t{font-size:18px;line-height:1.7;max-width:62ch}
+.home3 .shot.me img{aspect-ratio:4/5}
+.jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jump a{position:relative;display:grid;place-items:end start;aspect-ratio:16/9;border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(rgba(10,16,22,.15),rgba(10,16,22,.75)),var(--bg) center/cover;transition:transform .25s,box-shadow .25s}
+.jump a span{font:800 clamp(20px,2.2vw,26px) Archivo,sans-serif;padding:16px 18px}
+.jump a span::after{content:" \2192";color:#a9c8ea}
+.jump a:hover,.jump a:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 3px var(--acc),0 16px 32px -18px rgba(10,20,30,.6);outline:none}
+@media(max-width:860px){.home3{grid-template-columns:1fr}.home3 .shot.me{max-width:420px}.jump{grid-template-columns:1fr}}
+.certs{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.cert{grid-template-columns:44px minmax(0,1fr);padding:16px}
+.cert svg{width:44px;height:44px}
+
+/* vendor cards */
+.vendors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 30px -18px rgba(10,20,30,.35);transition:transform .2s,box-shadow .2s,border-color .2s}
+.vcard:hover,.vcard:focus-visible{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 16px 32px -18px rgba(10,20,30,.5);outline:none}
+.logo{display:flex;align-items:center;gap:12px;height:56px}
+.sw-logo .ds{font:800 15px Archivo,sans-serif;color:#da291c;border:2px solid #da291c;border-radius:4px;padding:2px 5px;letter-spacing:.02em}
+.sw-logo .swt{font:500 30px/1 Archivo,sans-serif;color:#da291c;letter-spacing:.01em}
+.sw-logo .swt b{font-weight:800}
+.ml-logo svg{width:64px;height:48px}
+.ml-logo .mlt{font:800 30px/1 Archivo,sans-serif;color:#0076a8;letter-spacing:.02em}
+.vmeta{font-size:16px;color:var(--mute)}
+.vmeta strong{font:800 22px Archivo,sans-serif;color:var(--ink)}
+.vcard .more{font-weight:600;color:var(--acc-ink)}
+@media(max-width:700px){.vendors{grid-template-columns:1fr}}
+.logo img{height:52px;width:auto;max-width:100%;object-fit:contain}
+.job .ph img.fit{object-fit:contain;background:#fff;padding:8px}
+.job .ph:has(img.fit){background:#fff;border:1px solid var(--line)}
+.viewer model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#1f4e79}
+
+/* ===== editorial pass: no floating cards, one accent ===== */
+.ced{max-width:960px}
+.cgroup{padding:28px 0;border-top:1px solid var(--line)}
+.cgroup:first-child{border-top:0;padding-top:0}
+.cg-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cg-h h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+.cg-n{margin-left:auto;font-size:14px;color:var(--mute)}
+.vicon{width:24px;height:24px;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
+.cgroup:hover .vicon{filter:none;opacity:1}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.clist li:last-child{border-bottom:0}
+.clist li div{flex:1}
+.clist strong{display:block;font:700 18px Archivo,Inter,sans-serif;color:var(--ink)}
+.clist span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.clist a{flex:none;font-size:14px;font-weight:600;color:var(--acc-ink);text-decoration:none;border-bottom:1px solid currentColor}
+.clist a:hover{color:var(--ink)}
+.cpair{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.cpair li{padding:10px 0}
+.cpair strong{display:block;font-weight:600}
+.cpair span{font-size:14px;color:var(--mute)}
+@media(max-width:640px){.cpair{grid-template-columns:1fr}.clist li{flex-wrap:wrap;gap:4px}}
+.card,.gal figure,.job .ph,.jump a,.viewer,.media video,.photo-me,.shot,.shot img,.tile{border-radius:3px!important}
+.card,.cert,.job .ph,.shot,.photo-me,.gal figure,.swcard,.vcard{box-shadow:none!important}
+.card:hover,.card:focus-visible{transform:none;box-shadow:none;border-color:var(--acc)}
+.gal figure{border:0;border-bottom:1px solid var(--line)}
+a.job{border-radius:0}
+a.job:hover,a.job:focus-visible{box-shadow:inset 3px 0 0 var(--acc)}
+.jump a:hover,.jump a:focus-visible{transform:none;box-shadow:0 0 0 2px var(--acc)}
+.tile:hover{box-shadow:0 0 0 2px var(--acc)}
+.chips span,.pill,.filters button{border-radius:3px}
+.top:not(.solid) .brand span{color:#a9c8ea}
+.filters{margin-top:4px}
+.stat,.stats>div{border:0!important;border-left:2px solid var(--acc)!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:4px 0 4px 16px!important}
+
+.cdrop{padding:0}
+.cdrop>summary{list-style:none;cursor:pointer;padding:22px 0;margin:0}
+.cdrop>summary::-webkit-details-marker{display:none}
+.cdrop>summary:hover h2,.cdrop>summary:focus-visible h2{color:var(--acc-ink)}
+.cdrop>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.cdrop:hover .vicon,.cdrop[open] .vicon{filter:none;opacity:1}
+.chev{width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .2s}
+.cdrop[open] .chev{transform:rotate(-135deg);margin-top:4px}
+.cdrop .clist{padding-bottom:18px}
+.cgroup.cdrop:first-child{padding-top:0}
+.csafe{padding-top:28px}
+.skills{margin:clamp(36px,5vw,56px) auto}
+.sk-h{font-size:clamp(24px,3vw,32px);padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.sk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.sk-grid h3{font-size:13px;font-family:Inter,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:10px}
+.sk-grid ul{list-style:none;margin:0;padding:0}
+.sk-grid li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sk-grid li:last-child{border-bottom:0}
+@media(max-width:900px){.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sk-grid{grid-template-columns:1fr}}
+
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sk>div{padding:18px 24px 18px 0}
+.sk>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.sk dt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:4px}
+.sk dd{margin:0;font:600 17px Archivo,Inter,sans-serif;color:var(--ink)}
+@media(max-width:700px){.sk{grid-template-columns:1fr}.sk>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+.sk-top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.sk-top h2{font-size:clamp(26px,3vw,34px)}
+.sk-top p{margin:0;color:var(--mute);font-size:15px}
+.sk2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.sk-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.sk-cols>div{display:flex;flex-direction:column;padding-top:14px}
+.sk-cat{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.sk-cols button{all:unset;cursor:pointer;position:relative;font:700 clamp(17px,1.8vw,21px)/1.2 Archivo,Inter,sans-serif;color:var(--ink);padding:11px 0 11px 0;border-bottom:1px solid var(--line);transition:color .2s,padding .2s}
+.sk-cols button::before{content:"";position:absolute;left:0;top:50%;width:0;height:2px;background:var(--acc);transition:width .2s}
+.sk-cols button:hover,.sk-cols button:focus-visible{color:var(--acc-ink);padding-left:10px;outline:none}
+.sk-cols button[aria-selected=true]{color:var(--acc-ink);padding-left:18px}
+.sk-cols button[aria-selected=true]::before{width:10px}
+.sk-panel{background:#f4f7fa;border-left:3px solid var(--acc);padding:22px 24px;margin-top:14px;display:flex;flex-direction:column;justify-content:center;min-height:190px}
+.sk-panel h3{font-size:22px;margin-bottom:8px}
+.sk-panel p{font-size:15px;margin-bottom:12px}
+.sk-panel.flash{animation:skf .35s ease}
+@keyframes skf{from{opacity:.2;transform:translateX(8px)}to{opacity:1;transform:none}}
+.sk-links{display:flex;flex-wrap:wrap;gap:8px 16px}
+.sk-links a{font-size:14px;font-weight:600;color:var(--acc-ink);text-decoration:none;border-bottom:1px solid currentColor}
+.sk-links a::after{content:" \2192"}
+@media(max-width:860px){.sk2{grid-template-columns:1fr}}
+@media(max-width:520px){.sk-cols{gap:0 12px}.sk-cols button{font-size:15px}.sk-cols button[aria-selected=true]{padding-left:12px}.sk-cols button[aria-selected=true]::before{width:7px}.sk-cat{font-size:11px}.sk-panel{min-height:0}}
+.gal.one{grid-template-columns:1fr}.gal.one .wide{grid-column:auto}
+.gal.row4{grid-template-columns:repeat(4,minmax(0,1fr));margin:-12px 0 40px}
+@media(max-width:760px){.gal.row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal.below{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:clamp(24px,3vw,36px)}
+.gal.below>video{width:100%;border-radius:3px;background:#14181d;display:block}
+.gal.below>.gal{display:contents}
+.gal.below .wide{grid-column:auto}
+.gal.below img{aspect-ratio:16/10}
+.gal.solo{grid-template-columns:minmax(0,1fr);max-width:420px;margin-top:22px}
+.gal.solo .wide{grid-column:auto}
+.gal figure.carmap img{aspect-ratio:16/9;object-fit:contain;background:#000}
+.gal figure.carmap button{background:#000}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gear" viewBox="-50 -50 100 100"><path fill="none" stroke="#8fa3b0" stroke-width="3" d="M-6-44h12l2 9 7 3 8-5 8 8-5 8 3 7 9 2v12l-9 2-3 7 5 8-8 8-8-5-7 3-2 9h-12l-2-9-7-3-8 5-8-8 5-8-3-7-9-2v-12l9-2 3-7-5-8 8-8 8 5 7-3z"/><circle r="14" fill="none" stroke="#1f4e79" stroke-width="3"/></symbol>
+  <symbol id="rover" viewBox="0 0 120 80"><rect x="18" y="26" width="84" height="26" rx="5" fill="none" stroke="#8fa3b0" stroke-width="3"/><circle cx="34" cy="58" r="11" fill="none" stroke="#8fa3b0" stroke-width="3"/><circle cx="86" cy="58" r="11" fill="none" stroke="#8fa3b0" stroke-width="3"/><rect x="50" y="8" width="20" height="14" rx="3" fill="none" stroke="#1f4e79" stroke-width="3"/><circle cx="60" cy="15" r="3" fill="#e4572e"/><path d="M60 22v4" stroke="#8fa3b0" stroke-width="3"/></symbol>
+  <symbol id="factory" viewBox="0 0 120 80"><path d="M14 70V36l22 12V36l22 12V36l22 12V18h14v52z" fill="none" stroke="#8fa3b0" stroke-width="3" stroke-linejoin="round"/><rect x="30" y="56" width="12" height="14" fill="none" stroke="#1f4e79" stroke-width="3"/></symbol>
+  <symbol id="shield" viewBox="0 0 56 56"><path d="M28 4 48 11v15c0 13-9 22-20 26C17 48 8 39 8 26V11z" fill="none" stroke="#1f4e79" stroke-width="3"/><path d="m19 28 6 6 12-13" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="wave" viewBox="0 0 56 56"><rect x="5" y="9" width="46" height="38" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 34c6 0 7-16 13-16s6 20 12 20 7-12 11-12" fill="none" stroke="#1f4e79" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="cross" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="#1f4e79" stroke-width="3"/><path d="M23 14h10v9h9v10h-9v9H23v-9h-9V23h9z" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home">Prem Nayak<span>.</span></a>
+    <nav class="tabs" aria-label="Portfolio">
+      <a href="#home" data-tab="home">About me</a>
+      <a href="#experience" data-tab="experience">Experience</a>
+      <a href="#projects" data-tab="projects">Projects</a>
+      <a href="#certifications" data-tab="certifications">Certifications</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view band" data-view="home" data-img="assets/img/home-banner.jpg" data-tab="home">
+  <div class="wrap home3">
+    <figure class="shot me" style="margin:0"><img src="assets/img/brisk-welding.jpg" alt="Prem in the BRISK welding bay"></figure>
+    <div>
+      <h2>About me</h2>
+      <p class="intro-t">I'm a second-year mechanical engineering student at McMaster University who likes design work where the parts actually get built.</p>
+      <p class="intro-t">I spent the summer of 2026 designing sheet metal HVAC products at BRISK Mfg., and I'm now on the chassis team for MAC Formula Electric.</p>
+    </div>
+  </div>
+  <div class="wrap skills">
+    <div class="sk-top"><h2>Skills</h2><p>Pick a skill to see where I used it.</p></div>
+    <div class="sk2">
+      <div class="sk-cols" role="tablist" aria-label="Skills">
+        <div><span class="sk-cat">CAD</span><button role="tab" data-k="sw">SolidWorks</button><button role="tab" data-k="inv">Inventor</button><button role="tab" data-k="gdt">GD&amp;T</button></div>
+        <div><span class="sk-cat">Analysis</span><button role="tab" data-k="fea">ANSYS FEA</button><button role="tab" data-k="ml">MATLAB</button><button role="tab" data-k="py">Python</button></div>
+        <div><span class="sk-cat">Fabrication</span><button role="tab" data-k="sm">Sheet metal</button><button role="tab" data-k="weld">Welding</button><button role="tab" data-k="print">3D printing</button></div>
+      </div>
+      <div class="sk-panel" role="tabpanel" aria-live="polite"><h3 id="skname"></h3><p id="skwhat"></p><div class="sk-links" id="sklinks"></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="jump">
+      <a href="#experience" style="--bg:url('assets/img/icd-photo1.jpg')"><span>Experience</span></a>
+      <a href="#projects" style="--bg:url('assets/img/jet-exploded-poster.jpg')"><span>Projects</span></a>
+      <a href="#certifications" style="--bg:url('assets/img/certs-photo.jpg')"><span>Certifications</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="view band" data-view="experience" data-title="Experience" data-bg="assets/img/icd-photo1.jpg" data-sub="" data-tab="experience" hidden>
+  <div class="wrap">
+    <ol class="tl" id="jobs"></ol>
+  </div>
+</section>
+
+<!-- BRISK detail -->
+<section class="view band" data-view="brisk" data-title="BRISK Mfg. Inc." data-bg="assets/img/icd-photo2.jpg" data-sub="Mechanical Design Engineer Intern" data-tab="experience" hidden>
+  <div class="wrap">
+    <a class="back" href="#experience">&larr; Experience</a>
+    <div class="head">
+      <h2>BRISK Mfg. Inc.</h2>
+      <div class="meta">Mechanical Design Engineer Intern<br>Mississauga, ON &middot; May to August 2026</div>
+    </div>
+    <div class="intro">
+      <div>
+        <p>BRISK is a small HVAC manufacturer that builds dampers, louvers and related air handling products. It is ISO 9001 certified and makes UL 555, AMCA and CSA certified products. I modeled parts in <b>SolidWorks</b>, made the drawings, and worked with the production team as they were cut, bent and <b>welded</b>.</p>
+        <ul class="list">
+          <li>Redesigned the sheet metal parts of a <b>UL listed fire damper</b> to bring its unit cost down.</li>
+          <li>Reduced sheet metal waste through better <b>nesting</b> and fewer, simpler parts.</li>
+          <li>Given design control over a large production order, covering both the product design and the production plan.</li>
+          <li>Applied <b>GD&amp;T</b> and <b>tolerance stack-ups</b> so parts fit the same way every run.</li>
+        </ul>
+        <p style="color:var(--mute);font-size:14px">SolidWorks sheet metal &middot; drawings &middot; GD&amp;T &middot; laser cutting &middot; press brake &middot; welding</p>
+      </div>
+      <div>
+        <figure class="photo-me"><img src="assets/img/brisk-welding.jpg" alt="Prem in the BRISK welding bay holding a welded part" loading="lazy"></figure>
+      </div>      
+    </div>
+    <div class="sheet">
+      <div>
+        <span class="no">Shop fixture</span>
+        <h3>Forklift protection barrier</h3>
+        <p>Forklifts kept coming close to the <b>laser cutter</b>'s sensors, so I was asked to make a barrier that would take the hit instead. I modeled it in <b>SolidWorks</b> as a folded steel post on a bolt-down base plate, <b>nested</b> the blanks for the laser cutter, and <b>welded</b> it together.</p>
+      </div>
+      <div class="gal">
+        <figure class="wide"><button data-full="assets/img/forklift-final.jpg"><img class="cover" src="assets/img/forklift-final.jpg" alt="Finished welded forklift barrier" loading="lazy" decoding="async"></button><figcaption>Finished barrier</figcaption></figure>
+        <figure><button data-full="assets/img/forklift-cad.jpg"><img src="assets/img/forklift-cad.jpg" alt="SolidWorks model of the barrier" loading="lazy" decoding="async"></button><figcaption>SolidWorks model</figcaption></figure>
+        <figure><button data-full="assets/img/forklift-nest.jpg"><img class="cover" src="assets/img/forklift-nest.jpg" alt="Laser nest on screen" loading="lazy" decoding="async"></button><figcaption>Laser nest</figcaption></figure>
+        <figure><button data-full="assets/img/forklift-cut.jpg"><img class="cover" src="assets/img/forklift-cut.jpg" alt="Laser cut blanks" loading="lazy" decoding="async"></button><figcaption>Cut blanks</figcaption></figure>
+        <figure><button data-full="assets/img/forklift-weld.jpg"><img class="cover" src="assets/img/forklift-weld.jpg" alt="Welded base joint" loading="lazy" decoding="async"></button><figcaption>Base welds</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Product model</span>
+        <h3>Parametric CFS damper</h3>
+        <p>I built a full <b>SolidWorks</b> model of a 6 inch CFS damper in three stages. First the individual sheet metal brackets and linkage parts, then the actuator and linkage subassembly, and finally the complete damper with its blade and shaft.</p>
+        <p>I drove the model with <b>SolidWorks Equations</b>, so entering a damper length updates the whole assembly. One model covers <b>every size from 6 x 6 to 6 x 32 in</b>.</p>
+      </div>
+      <div class="gal">
+        <figure class="wide"><button data-full="assets/img/cfs-assembly.jpg"><img src="assets/img/cfs-assembly.jpg" alt="Complete 6 inch damper model" loading="lazy" decoding="async"></button><figcaption>Complete damper</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-part1.jpg"><img src="assets/img/cfs-part1.jpg" alt="Sheet metal bracket" loading="lazy" decoding="async"></button><figcaption>Step 1: brackets</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-part2.jpg"><img src="assets/img/cfs-part2.jpg" alt="Linkage part" loading="lazy" decoding="async"></button><figcaption>Step 1: linkage</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-part3.jpg"><img src="assets/img/cfs-part3.jpg" alt="Sheet metal bracket" loading="lazy" decoding="async"></button><figcaption>Step 1: brackets</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-part5.jpg"><img src="assets/img/cfs-part5.jpg" alt="Sheet metal bracket" loading="lazy" decoding="async"></button><figcaption>Step 1: brackets</figcaption></figure>
+        <figure><button data-full="assets/img/cfs-step2.jpg"><img src="assets/img/cfs-step2.jpg" alt="Actuator subassembly" loading="lazy" decoding="async"></button><figcaption>Step 2: subassembly</figcaption></figure>
+        <figure class="wide"><button data-full="assets/img/cfs-step3.jpg"><img src="assets/img/cfs-step3.jpg" alt="Full damper section view" loading="lazy" decoding="async"></button><figcaption>Step 3: full assembly</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Production product</span>
+        <h3>Industrial control dampers</h3>
+        <p>Models for two control damper sizes, 31.5 x 19.75 in and 30 x 24 in, with the blades, frame and external linkage. These went to the floor and were built in the shop.</p>
+      </div>
+      <div class="gal">
+        <figure><button data-full="assets/img/icd-a-closed.jpg"><img src="assets/img/icd-a-closed.jpg" alt="31.5 by 19.75 damper, blades closed" loading="lazy" decoding="async"></button><figcaption>31.5 x 19.75, closed</figcaption></figure>
+        <figure><button data-full="assets/img/icd-a-open.jpg"><img src="assets/img/icd-a-open.jpg" alt="31.5 by 19.75 damper, blades open" loading="lazy" decoding="async"></button><figcaption>31.5 x 19.75, open</figcaption></figure>
+        <figure><button data-full="assets/img/icd-b-closed.jpg"><img src="assets/img/icd-b-closed.jpg" alt="30 by 24 damper, blades closed" loading="lazy" decoding="async"></button><figcaption>30 x 24, closed</figcaption></figure>
+        <figure><button data-full="assets/img/icd-b-open.jpg"><img src="assets/img/icd-b-open.jpg" alt="30 by 24 damper, blades open" loading="lazy" decoding="async"></button><figcaption>30 x 24, open</figcaption></figure>
+        <figure><button data-full="assets/img/icd-photo1.jpg"><img class="cover" src="assets/img/icd-photo1.jpg" alt="Built damper in the shop" loading="lazy" decoding="async"></button><figcaption>Built in the shop</figcaption></figure>
+        <figure><button data-full="assets/img/icd-photo2.jpg"><img class="cover" src="assets/img/icd-photo2.jpg" alt="Built damper, blades open" loading="lazy" decoding="async"></button><figcaption>Built in the shop</figcaption></figure>
+        <figure><button data-full="assets/img/icd-photo3.jpg"><img class="cover" src="assets/img/icd-photo3.jpg" alt="Built damper with vertical blades" loading="lazy" decoding="async"></button><figcaption>Built in the shop</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Louvers, hoods and housings</span>
+        <h3>Louver, weatherhood and silencer designs</h3>
+        <p>Sheet metal designs for a louver section, a weatherhood and a silencer housing, plus a <b>spot weld jig</b> for the silencer. I also produced louver drawings in three sizes: 24 x 24, 36 x 27 and 47 x 32 in.</p>
+      </div>
+      <div class="gal" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <figure class="wide"><button data-full="assets/img/louver-blades.jpg"><img src="assets/img/louver-blades.jpg" alt="Louver section with angled blades" loading="lazy" decoding="async"></button><figcaption>Louver section</figcaption></figure>
+        <figure><button data-full="assets/img/louver-box.jpg"><img src="assets/img/louver-box.jpg" alt="Louver housing" loading="lazy" decoding="async"></button><figcaption>Louver housing</figcaption></figure>
+        <figure><button data-full="assets/img/weatherhood.jpg"><img src="assets/img/weatherhood.jpg" alt="Weatherhood model" loading="lazy" decoding="async"></button><figcaption>Weatherhood</figcaption></figure>
+        <figure><button data-full="assets/img/silencer.jpg"><img src="assets/img/silencer.jpg" alt="Silencer housing" loading="lazy" decoding="async"></button><figcaption>Silencer housing</figcaption></figure>
+        <figure><button data-full="assets/img/silencer-flat.jpg"><img src="assets/img/silencer-flat.jpg" alt="Silencer spot weld jig" loading="lazy" decoding="async"></button><figcaption>Silencer spot weld jig</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Small parts and tooling</span>
+        <h3>Brackets, panel lock and drilling jigs</h3>
+        <p>Smaller jobs that came up day to day: brackets for mounting a screen, a fully dimensioned drawing for a ceiling access panel lock in mild steel, and bent sheet metal <b>drilling jigs</b> so louver holes land in the same place on every part.</p>
+      </div>
+      <div class="gal" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <figure class="wide"><button data-full="assets/img/panel-lock.jpg"><img src="assets/img/panel-lock.jpg" alt="Panel lock model" loading="lazy" decoding="async"></button><figcaption>Panel lock model</figcaption></figure>
+        <figure><button data-full="assets/img/screen-brackets.jpg"><img src="assets/img/screen-brackets.jpg" alt="Screen mounting brackets" loading="lazy" decoding="async"></button><figcaption>Screen brackets</figcaption></figure>
+        <figure><button data-full="assets/img/jig-cad.jpg"><img class="cover" src="assets/img/jig-cad.jpg" alt="Drilling jig on a louver" loading="lazy" decoding="async"></button><figcaption>Jig on louver</figcaption></figure>
+        <figure><button data-full="assets/img/jig-model.jpg"><img class="cover" src="assets/img/jig-model.jpg" alt="Drilling jig model" loading="lazy" decoding="async"></button><figcaption>Jig model</figcaption></figure>
+        <figure><button data-full="assets/img/jig-part.jpg"><img class="cover" src="assets/img/jig-part.jpg" alt="Finished drilling jig" loading="lazy" decoding="async"></button><figcaption>Finished jig</figcaption></figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMULA ELECTRIC detail -->
+<section class="view band" data-view="formula" data-title="MAC Formula Electric" data-bg="assets/img/fe-mts.jpg" data-sub="Chassis Sub-Team" data-tab="experience" hidden>
+  <div class="wrap">
+    <a class="back" href="#experience">&larr; Experience</a>
+    <div class="head">
+      <h2>MAC Formula Electric</h2>
+      <div class="meta">Chassis Sub-Team Member<br>Hamilton, ON &middot; September 2026 to present</div>
+    </div>
+    <div class="intro">
+      <div>
+        <h3 style="margin-bottom:10px">Sizing chassis hardpoints from panel testing</h3>
+        <p>The suspension links bolt into a <b>carbon fibre sandwich</b> chassis. Where they attach, the foam core is replaced with a <b>balsa hardpoint</b>, and each one has to be big enough to carry its link load without being heavier than it needs to be. Our team ran four panel tests, and I used the results to build the model that turns a link load into a hardpoint size.</p>
+        <ul class="list">
+          <li><b>Loads:</b> took the peak compression and tension in every suspension link, front and rear, from a teammate's <b>ADAMS</b> suspension model and applied a <b>safety factor of 2</b>.</li>
+          <li><b>Testing (team):</b> on November 2, 2026, we ran four tests: two <b>perimeter shear</b> (puncture) tests on foam and balsa core panels and two <b>bolt pullout</b> (seatbelt) tests on 75 mm and 125 mm balsa hardpoints, on an <b>MTS frame</b> with a 50 kN load cell.</li>
+          <li><b>Model:</b> fit stiffness and first peak load against hardpoint length, then built a calculator that gives the required length, stiffness and deflection for any link load.</li>
+        </ul>
+        <p style="font-size:15px">I also designed a <a href="#tempsensor">temperature sensor pipe clamp</a> for the car.</p>
+        <div class="chips"><span>Composite testing</span><span>Load analysis</span><span>ADAMS loads</span><span>Excel modelling</span></div>
+      </div>
+      <div class="gal one">
+        <figure class="wide carmap"><button data-full="assets/img/fe-carmap.jpg"><img src="assets/img/fe-carmap.jpg" alt="MAC Formula Electric car with its subteams labelled" loading="lazy" decoding="async"></button><figcaption>The car and its subteams. I'm on Chassis.</figcaption></figure>
+        </div>
+    </div>
+    <div class="gal row4">
+        <figure><button data-full="assets/img/fe-mts.jpg"><img class="cover" src="assets/img/fe-mts.jpg" alt="Perimeter shear test on the MTS frame" loading="lazy" decoding="async"></button><figcaption>Perimeter shear test on the MTS frame</figcaption></figure>
+        <figure><button data-full="assets/img/fe-pst-close.jpg"><img class="cover" src="assets/img/fe-pst-close.jpg" alt="Punch on the panel in the shear fixture" loading="lazy" decoding="async"></button><figcaption>Punch on the panel</figcaption></figure>
+        <figure><button data-full="assets/img/fe-pullout.jpg"><img class="cover" src="assets/img/fe-pullout.jpg" alt="Bolt pullout fixture" loading="lazy" decoding="async"></button><figcaption>Bolt pullout fixture</figcaption></figure>
+        <figure><button data-full="assets/img/fe-panel.jpg"><img class="cover" src="assets/img/fe-panel.jpg" alt="Balsa core carbon test panel" loading="lazy" decoding="async"></button><figcaption>Balsa core test panel</figcaption></figure>
+      </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Test 1</span>
+        <h3>Perimeter shear: foam vs balsa core</h3>
+        <p>Force at failure for each panel. The balsa core panels held roughly twice what the 1 inch H80 foam panels did, which is why the hardpoints use balsa.</p>
+      </div>
+      <div>
+        <div class="bars" id="pstbars"></div>
+        <p class="cap" style="margin-top:8px">C9 and C11 are the two carbon skin layups tested.</p>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Test 2</span>
+        <h3>Bolt pullout: hardpoint length</h3>
+        <p>Two hardpoint lengths in a 1/2 inch balsa core with C9 skins. The longer hardpoint is stiffer and stronger but almost three times the weight, so the goal is the shortest one that does the job.</p>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Hardpoint</th><th class="n">First peak load</th><th class="n">Stiffness</th><th class="n">Balsa weight</th></tr></thead>
+          <tbody>
+            <tr><td>75 mm</td><td class="n">6,284 N</td><td class="n">1,201 N/mm</td><td class="n">11.4 g</td></tr>
+            <tr><td>125 mm</td><td class="n">7,785 N</td><td class="n">1,560 N/mm</td><td class="n">31.8 g</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:15px">Between the two lengths I used a <b>linear fit</b>: allowable load &asymp; 6,283 + 30.0 &times; (L &minus; 75) N, and stiffness rises about 7.2 N/mm per mm of length. Deflection is the design load divided by that stiffness.</p>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div>
+        <span class="no">Loads</span>
+        <h3>Peak link loads</h3>
+        <p>Largest compression and tension in each link from a teammate's <b>ADAMS</b> model, before the safety factor. These are the loads each hardpoint has to carry.</p>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Link</th><th class="n">Front comp.</th><th class="n">Front tension</th><th class="n">Rear comp.</th><th class="n">Rear tension</th></tr></thead>
+          <tbody>
+            <tr><td>Upper A-arm, front leg</td><td class="n">4,445 N</td><td class="n">313 N</td><td class="n">932 N</td><td class="n">1,482 N</td></tr>
+            <tr><td>Upper A-arm, rear leg</td><td class="n">1,193 N</td><td class="n">715 N</td><td class="n">1,008 N</td><td class="n">1,670 N</td></tr>
+            <tr><td>Lower A-arm, front leg</td><td class="n">1,424 N</td><td class="n">10,868 N</td><td class="n">4,510 N</td><td class="n">3,338 N</td></tr>
+            <tr><td>Lower A-arm, rear leg</td><td class="n">7,637 N</td><td class="n">2,799 N</td><td class="n">2,448 N</td><td class="n">5,699 N</td></tr>
+            <tr><td>Pushrod</td><td class="n">4,274 N</td><td class="n">0</td><td class="n">4,318 N</td><td class="n">0</td></tr>
+            <tr><td>Tie rod (front) / toe link (rear)</td><td class="n">684 N</td><td class="n">2,237 N</td><td class="n">209 N</td><td class="n">158 N</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:15px">At the rear bellcrank (32&deg;), the pushrod load of 3,976 N splits into 2,107 N vertical and 3,372 N horizontal on the chassis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="view band" data-view="projects" data-title="Projects" data-bg="assets/img/jet-exploded-poster.jpg" data-sub="" data-tab="projects" hidden>
+  <div class="wrap">
+    <div class="filters" style="justify-content:center" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="Personal" aria-pressed="false">Personal</button>
+      <button type="button" data-f="Course" aria-pressed="false">Course</button>
+      <button type="button" data-f="Hackathon" aria-pressed="false">Hackathon</button>
+      <button type="button" data-f="Formula Electric" aria-pressed="false">Formula Electric</button>
+    </div>
+    <div class="tiles" id="allprojects"></div>
+  </div>
+</section>
+
+<section class="view band" data-view="jet" data-title="Turbofan Engine Model" data-bg="assets/img/jet-exploded-poster.jpg" data-sub="" data-tab="projects" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">&larr; Projects</a>
+    <div class="proj">
+      <div>
+        <h3>Turbofan engine model</h3>
+        <p class="kicker">Personal project &middot; SolidWorks &middot; November 2026</p>
+        <h4>Why</h4>
+        <p>I wanted to understand how the parts of a turbofan work together to make thrust, and reading about it only got me so far. Modeling one meant I had to figure out where every stage sits and how it connects to the next. I did it at home in my own time, partly to learn the engine and partly to keep my CAD skills sharp.</p>
+        <h4>How</h4>
+        <p>I modeled the <b>fan, compressor stages, combustor and turbine</b> sections. Video teardowns and other references showed me how real engines are laid out and put together, and I refined the model as I learned more. The animation shows the fan and compressors spinning relative to the intake.</p>
+        <h4>Result</h4>
+        <p>I got much better at building and organizing <b>large assemblies</b>, and I came away with a clearer picture of how a turbofan fits together as one system.</p>
+        <div class="chips"><span>Large assemblies</span><span>Animation</span><span>Exploded views</span></div>
+      </div>
+      <div class="media">
+        <div class="viewer" data-model="index.html" data-poster="assets/img/jet-poster.jpg" data-label="Turbofan engine model"></div>
+        <video src="assets/video/jet-rotate.mp4" poster="assets/img/jet-rotate-poster.jpg" autoplay muted loop playsinline aria-label="Turbofan model rotating"></video>
+        <video src="assets/video/jet-exploded.mp4" poster="assets/img/jet-exploded-poster.jpg" autoplay muted loop playsinline aria-label="Turbofan exploded view"></video>
+        <p class="cap">Fan and compressor rotation, and the exploded assembly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view band" data-view="opener" data-title="Topology-Optimized Bottle Opener" data-bg="assets/img/bo-printed.jpg" data-sub="" data-tab="projects" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">&larr; Projects</a>
+    <div class="proj">
+      <div>
+        <h3>Topology-optimized bottle opener</h3>
+        <p class="kicker">Individual course design project &middot; SolidWorks, ANSYS, 3D printing &middot; Fall 2026</p>
+        <p>A 3D printed opener scored on force, weight, size and comfort. Force counted double, so I kept a <b>long lever</b> and cut a pocket from the cap model so it <b>grips the ridges directly</b>. That dropped the screw I first planned and made it one piece.</p>
+        <h4>FEA and topology optimization</h4>
+        <p>I ran <b>topology optimization</b> in <b>ANSYS</b> starting from a solid block, then checked each result with <b>FEA</b>.</p>
+        <table>
+          <thead><tr><th>Model</th><th class="n">Peak stress</th><th class="n">Safety factor</th></tr></thead>
+          <tbody>
+            <tr><td>Solid block</td><td class="n">1.10 MPa</td><td class="n">41</td></tr>
+            <tr><td>Topology result 1</td><td class="n">1.12 MPa</td><td class="n">40</td></tr>
+            <tr><td>Topology result 2 (printed)</td><td class="n">2.35 MPa</td><td class="n">19</td></tr>
+          </tbody>
+        </table>
+        <h4>Testing</h4>
+        <p>It never slipped in 10 trials, and it was lighter and took less force than the class average. The measured force landed close to my <b>hand calculation</b>. It lost marks on size, so next time I'd shorten the lever and fillet the edges.</p>
+        <div class="chips"><span>FEA</span><span>Topology optimization</span><span>Hand calcs</span><span>Test data</span></div>
+      </div>
+      <div class="media">
+        <div class="gal big">
+          <figure class="wide"><button data-full="assets/img/bo-printed.jpg"><img class="cover" src="assets/img/bo-printed.jpg" alt="The printed topology-optimized opener" loading="lazy" decoding="async"></button><figcaption>The printed opener</figcaption></figure>
+          <figure><button data-full="assets/img/bo-topo.jpg"><img src="assets/img/bo-topo.jpg" alt="Topology study, kept versus removed material" loading="lazy" decoding="async"></button><figcaption>Second topology study: yellow kept, blue removed</figcaption></figure>
+          <figure><button data-full="assets/img/bo-fea-final.jpg"><img src="assets/img/bo-fea-final.jpg" alt="FEA of the printed design" loading="lazy" decoding="async"></button><figcaption>FEA of the printed design, peak 2.35 MPa</figcaption></figure>
+          <figure><button data-full="assets/img/bo-fea-block.jpg"><img src="assets/img/bo-fea-block.jpg" alt="FEA of the solid block" loading="lazy" decoding="async"></button><figcaption>Starting block, peak 1.10 MPa</figcaption></figure>
+          <figure><button data-full="assets/img/bo-cad1.jpg"><img src="assets/img/bo-cad1.jpg" alt="First CAD concept" loading="lazy" decoding="async"></button><figcaption>First CAD concept</figcaption></figure>
+          <figure><button data-full="assets/img/bo-tests.jpg"><img src="assets/img/bo-tests.jpg" alt="Force and torque over 10 trials" loading="lazy" decoding="async"></button><figcaption>Force at the 2 N&middot;m beep, 10 trials</figcaption></figure>
+          <figure><button data-full="assets/img/bo-compare.jpg"><img src="assets/img/bo-compare.jpg" alt="Comparison to class average" loading="lazy" decoding="async"></button><figcaption>Compared to the class average</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view band" data-view="pathforge" data-title="PathForge" data-bg="assets/img/pathforge-exploded-poster.jpg" data-sub="" data-tab="projects" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">&larr; Projects</a>
+    <div class="proj">
+      <div>
+        <h3>PathForge</h3>
+        <p class="kicker">MDL CAD Designathon 2026 &middot; Team of 4 &middot; SolidWorks, Inventor &middot; January 2026</p>
+        <p>Heavy snowstorms can leave people stuck even after the path is shoveled, and students have missed exams because the snow was too deep to walk through. PathForge is a shovel that converts into two snowshoes in under 60 seconds, so one tool clears the snow and then gets you across it.</p>
+        <p>The design uses a <b>telescoping handle</b> and a split blade, with <b>quick-release locks</b> that work with gloves on. I modeled the telescoping handle and locking mechanisms in <b>SolidWorks</b>. The hard part was getting the locks secure enough to trust while still easy to work in the cold, which took several rounds. The final concept comes in under 4 lb.</p>
+        <div class="chips"><span>Mechanisms</span><span>Design for extreme cold</span><span>Hackathon</span></div>
+        <p style="margin-top:16px"><a href="https://devpost.com/software/the-ice-wizard" target="_blank" rel="noopener">Devpost write-up</a></p>
+      </div>
+      <div class="media">
+        <div class="viewer" data-model="pathforge.html" data-poster="assets/img/pathforge-exploded-poster.jpg" data-label="PathForge model"></div>
+        <video src="assets/video/pathforge-exploded.mp4" poster="assets/img/pathforge-exploded-poster.jpg" autoplay muted loop playsinline aria-label="PathForge assembly animation"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view band" data-view="floorjack" data-title="Floor Jack Assembly" data-bg="assets/img/floorjack-render.jpg" data-sub="" data-tab="projects" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">&larr; Projects</a>
+    <div class="proj">
+      <div>
+        <h3>Floor jack assembly</h3>
+        <p class="kicker">Personal project &middot; SolidWorks &middot; April 2026</p>
+        <p>I used <b>Autodesk Inventor</b> at school, but BRISK runs <b>SolidWorks</b>. Before starting there I modeled a full floor jack to move my workflow over to SolidWorks and get comfortable with how it handles parts, assemblies and mates.</p>
+        <p>Along with the usual solid features, I used <b>surface modeling</b> for the shaped parts, and set up the assembly with <b>motion mates</b> so the mechanism moves the way a real jack does.</p>
+        <div class="chips"><span>Surfacing</span><span>Motion mates</span><span>Inventor to SolidWorks</span></div>
+      </div>
+      <div class="media">
+        <div class="viewer" data-model="floorjack1.html" data-poster="assets/img/floorjack-render.jpg" data-label="Floor jack model"></div>
+        <video src="assets/video/floorjack.mp4" poster="assets/img/floorjack-poster.jpg" autoplay muted loop playsinline aria-label="Floor jack motion study"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view band" data-view="effector" data-title="Robotic End Effector" data-bg="assets/img/ee-arm.jpg" data-sub="" data-tab="projects" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">&larr; Projects</a>
+    <div class="proj">
+      <div>
+        <h3>Robotic end effector for container sorting</h3>
+        <p class="kicker">ENGINEER 1P13 cornerstone design project &middot; Team &middot; Inventor, Python, 3D printing &middot; September to December 2025</p>
+        <p>Our team built a system to sort containers with a target of 20 containers per minute. I designed the <b>gear train</b> that drives the end effector and modeled the end effector itself in <b>Inventor</b>, using <b>parametric dimensions</b> so I could change sizes fast between prints.</p>
+        <p>The first printed parts bound up and didn't line up. I adjusted <b>tolerances</b> for the printer, fixed interference between parts and reprinted until the gears meshed cleanly and the motion repeated. I also wrote the <b>Python</b> order processing logic, reading order data from <b>CSV</b> files so the software matched the timing of the mechanism.</p>
+        <div class="chips"><span>Gear trains</span><span>Tolerancing for 3D printing</span><span>Python</span></div>
+      </div>
+      <div class="media">
+        <div class="viewer" data-model="endeffector.html" data-label="End effector model" data-icon="gear"></div>
+        <div class="gal big">
+          <figure class="wide"><button data-full="assets/img/ee-arm.jpg"><img class="cover" src="assets/img/ee-arm.jpg" alt="End effector on the robot arm holding a foam block" loading="lazy" decoding="async"></button><figcaption>Gripping a foam block on the Quanser QArm</figcaption></figure>
+          <figure class="wide"><button data-full="assets/img/ee-gripper.jpg"><img class="cover" src="assets/img/ee-gripper.jpg" alt="Gear-driven gripper close up" loading="lazy" decoding="async"></button><figcaption>The gear train driving the gripper arms</figcaption></figure>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view band" data-view="tempsensor" data-title="Temperature Sensor Pipe Clamp" data-bg="assets/img/ts-parts.jpg" data-sub="" data-tab="projects" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">&larr; Projects</a>
+    <div class="proj">
+      <div>
+        <h3>Temperature sensor pipe clamp</h3>
+        <p class="kicker">MAC Formula Electric &middot; 3D printed TPU and PLA &middot; November 2026</p>
+        <p>A clamp that holds a threaded temperature sensor on a length of tubing. It uses two materials so each part does one job.</p>
+        <h4>Blue: TPU sleeve</h4>
+        <p>The flexible <b>TPU</b> sleeve splits down the middle through the sensor hole, so it can open up and wrap around the pipe instead of being slid on from the end.</p>
+        <h4>Grey: PLA shell</h4>
+        <p>The rigid <b>PLA</b> shell closes around the sleeve in two halves, bolts together through the tabs, and secures the sleeve to the sensor.</p>
+        <div class="chips"><span>Multi-material design</span><span>TPU</span><span>PLA</span><span>3D printing</span></div>
+      </div>
+      <div class="media">
+        <div class="gal big">
+          <figure><button data-full="assets/img/ts-render-closed.jpg"><img src="assets/img/ts-render-closed.jpg" alt="Clamp assembled, TPU sleeve inside PLA shell" loading="lazy" decoding="async"></button><figcaption>Assembled</figcaption></figure>
+          <figure><button data-full="assets/img/ts-render-open.jpg"><img src="assets/img/ts-render-open.jpg" alt="Clamp with the PLA shell opened" loading="lazy" decoding="async"></button><figcaption>Shell open, showing the TPU sleeve</figcaption></figure>
+          <figure class="wide"><button data-full="assets/img/ts-parts.jpg"><img class="cover" src="assets/img/ts-parts.jpg" alt="Sensor, tubing and connector" loading="lazy" decoding="async"></button><figcaption>The sensor, tubing and connector it fits</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view band" data-view="autovlog" data-title="AutoVlog" data-bg="assets/img/av-rover.jpg" data-sub="" data-tab="projects" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">&larr; Projects</a>
+    <div class="proj">
+      <div>
+        <h3>AutoVlog</h3>
+        <p class="kicker">MakeUofT 2026 &middot; Team of 3 &middot; Arduino, ESP32-CAM &middot; February 2026</p>
+        <p>A rover that films you hands-free. <b>IR sensors</b> track which way you move and <b>ultrasonic sensors</b> hold a steady filming distance, stop it if you get too close and steer it around obstacles. An <b>Arduino</b> drives the motors through an <b>H-bridge</b>, a <b>servo</b> scans when it has lost you, and an <b>ESP32-CAM</b> handles video. All the tracking is our own logic, with no trained models.</p>
+        <p>Most of the work was hardware debugging: noise and crosstalk between the IR and ultrasonic readings, the rover oscillating when both <b>IR sensors</b> read about the same, and loose connections under motion. I reinforced the <b>soldered joints</b> and reworked the layout until it tracked reliably.</p>
+        <div class="chips"><span>Sensor integration</span><span>Soldering</span><span>Debugging</span><span>Hackathon</span></div>
+      </div>
+      <div class="media">
+        <div class="gal big"><figure class="wide"><button data-full="assets/img/av-rover.jpg"><img class="cover" src="assets/img/av-rover.jpg" alt="AutoVlog rover with its ultrasonic and IR sensors" loading="lazy" decoding="async" style="aspect-ratio:3/4;object-position:50% 40%"></button><figcaption>The rover, with its ultrasonic and IR sensors up front</figcaption></figure></div>
+        <div class="btns"><a class="btn solid" href="https://www.youtube.com/watch?v=fpFWbVz6vsU" target="_blank" rel="noopener">Watch the demo</a><a class="btn" href="https://devpost.com/software/autovlog" target="_blank" rel="noopener">Devpost write-up</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CERTIFICATIONS -->
+<section class="view band" data-view="certifications" data-title="Certifications" data-bg="assets/img/certs-photo.jpg" data-sub="" data-tab="certifications" hidden>
+  <div class="wrap ced">
+    <details class="cgroup cdrop">
+      <summary class="cg-h"><img class="vicon" src="assets/img/icon-solidworks.png" alt=""><h2>SOLIDWORKS</h2><span class="cg-n">7 certifications</span><span class="chev" aria-hidden="true"></span></summary>
+      <ol class="clist" id="swlist"></ol>
+    </details>
+    <details class="cgroup cdrop">
+      <summary class="cg-h"><img class="vicon" src="assets/img/icon-matlab.png" alt=""><h2>MATLAB and Simulink</h2><span class="cg-n">3 courses</span><span class="chev" aria-hidden="true"></span></summary>
+      <ol class="clist" id="mllist"></ol>
+    </details>
+    <section class="cgroup csafe">
+      <header class="cg-h"><h2>Safety</h2></header>
+      <ul class="cpair"><li><strong>WHMIS</strong><span>Workplace Hazardous Materials Information System</span></li><li><strong>Standard First Aid and CPR</strong><span>First aid and cardiopulmonary resuscitation</span></li></ul>
+    </section>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact me</h2>
+      <p style="margin-top:12px">I'm looking for mechanical design and manufacturing roles where the parts actually get built.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:nayakp4@mcmaster.ca">nayakp4@mcmaster.ca</a>
+      <a href="https://www.linkedin.com/in/prem4nayak">linkedin.com/in/prem4nayak</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Enlarged image"><button type="button" aria-label="Close">&times;</button><img alt=""></dialog>
+
+<script>
+{
+  const BASE = 'https://mailforpremnayak-create.github.io/3d-models/';
+  const live = /github\.io$|^localhost$|^127\./.test(location.hostname) || location.protocol === 'file:';
+
+  const projects = [
+    {id:'opener', t:'Topology-optimized bottle opener', cat:'Course', d:'FEA and topology optimization in ANSYS, then tested against my hand calcs.', img:'assets/img/bo-printed.jpg', feat:1},
+    {id:'effector', t:'Robotic end effector', cat:'Course', d:'Gear train and end effector in Inventor, reprinted until the motion repeated.', img:'assets/img/ee-gripper.jpg'},
+    {id:'pathforge', t:'PathForge', cat:'Hackathon', d:'A shovel that converts into two snowshoes. MDL CAD Designathon 2026.', img:'assets/img/pathforge-tile.jpg'},
+    {id:'tempsensor', t:'Temperature sensor pipe clamp', cat:'Formula Electric', d:'A two-material printed clamp: a split TPU sleeve wraps the pipe and a PLA shell locks the sensor in place.', img:'assets/img/ts-render-closed.jpg', fit:1},
+    {id:'autovlog', t:'AutoVlog', cat:'Hackathon', d:'A rover that films you hands-free using IR and ultrasonic tracking. MakeUofT 2026.', img:'assets/img/av-rover.jpg'},
+    {id:'jet', t:'Turbofan engine model', cat:'Personal', d:'Modeled a turbofan\'s fan, compressors, combustor and turbine to learn how the stages work together.', img:'assets/img/jet-poster.jpg', fit:1},
+    {id:'floorjack', t:'Floor jack assembly', cat:'Personal', d:'Full floor jack in SolidWorks with surfacing and motion mates, built to move over from Inventor.', img:'assets/img/floorjack-render.jpg'}
+  ];
+  const jobs = [
+    {when:'September 2026 to present', where:'Hamilton, ON', org:'MAC Formula Electric', role:'Chassis Sub-Team Member', d:'Tested carbon sandwich panels and bolt pullout samples with the team, then built a model that sizes the chassis hardpoints for the suspension loads.', img:'assets/img/logo-fe.png', link:'formula', logo:1},
+    {when:'May to August 2026', where:'Mississauga, ON', org:'BRISK Mfg. Inc.', role:'Mechanical Design Engineer Intern', d:'Sheet metal design for UL listed HVAC dampers and louvers, from the model through to the shop floor.', img:'assets/img/logo-brisk.png', link:'brisk', logo:1},
+    {when:'June to September 2025', where:'Etobicoke, ON', org:'Islington Sherwood Copy and Print', role:'Manufacturing Engineering Intern', d:'Diagnosed and fixed recurring mechanical faults on cutters, laminators and binding machines, going after root causes to cut downtime.', img:'assets/img/logo-sherwood.jpg', logo:1}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const thumb = p => p.img ? `<img ${p.fit||p.logo?'class="fit"':''} ${p.zoom?`style="--z:${p.zoom}"`:''} src="${p.img}" alt="" loading="lazy">` : `<svg aria-hidden="true" viewBox="0 0 120 80"><use href="#${p.icon}"/></svg>`;
+  const card = p => `<a class="tile" href="#${p.id}" data-cat="${p.cat}">${thumb(p)}<span class="ov"><span class="pill">${p.cat}</span><b>${esc(p.t)}</b><span class="ds">${esc(p.d)}</span></span></a>`;
+  document.getElementById('allprojects').innerHTML = projects.map(card).join('');
+  document.getElementById('jobs').innerHTML = jobs.map(j => { const inner = `<div class="when"><b>${j.when}</b>${j.where}</div><div><h3>${esc(j.org)} <span>&middot; ${esc(j.role)}</span></h3><p>${esc(j.d)}</p></div><div class="ph">${thumb(j)}</div>`; return j.link ? `<li><a class="job go" href="#${j.link}" aria-label="${esc(j.org)}, ${esc(j.role)}">${inner}<span class="arrow" aria-hidden="true">&rarr;</span></a></li>` : `<li class="job">${inner}</li>`; }).join('');
+
+  // project pager
+  projects.forEach((p, i) => {
+    const v = document.querySelector(`[data-view="${p.id}"] .wrap`); if (!v) return;
+    const prev = projects[i-1], next = projects[i+1];
+    v.insertAdjacentHTML('beforeend', `<nav class="pager" aria-label="More projects"><span>${prev?`<a href="#${prev.id}">&larr; ${esc(prev.t)}</a>`:''}</span><span>${next?`<a href="#${next.id}">${esc(next.t)} &rarr;</a>`:'<a href="#projects">All projects</a>'}</span></nav>`);
+  });
+
+  // filters
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('#allprojects .tile').forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f);
+  }));
+
+  // 3D viewers: real spinnable models, loaded when their page opens
+  const GLB = {'index.html':'../Jet_EngineCUT-compressed.glb','pathforge.html':'../pathforge.glb','floorjack1.html':'../floorjack.glb','endeffector.html':'../endeffector.glb'};
+  let mvLoading = null;
+  const needMV = () => mvLoading || (mvLoading = new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.type = 'module';
+    sc.src = 'assets/js/model-viewer.min.js';
+    sc.onload = ok; sc.onerror = no; document.head.appendChild(sc);
+  }));
+  const loadViewer = v => {
+    if (v.dataset.done) return; v.dataset.done = 1;
+    const st = v.querySelector('.tag span');
+    st.textContent = 'Loading 3D model\u2026';
+    needMV().then(() => {
+      const m = document.createElement('model-viewer');
+      const at = {src:GLB[v.dataset.model], alt:v.dataset.label, 'camera-controls':'', 'auto-rotate':'', 'rotation-per-second':'15deg', 'touch-action':'pan-y', 'tone-mapping':'aces', exposure:'0.75', 'shadow-intensity':'1.5', 'shadow-softness':'0.8', 'camera-orbit':'35deg 65deg 105%', 'min-camera-orbit':'auto auto 50%', 'max-camera-orbit':'auto auto 200%', 'interaction-prompt':'none'};
+      for (const k in at) m.setAttribute(k, at[k]);
+      m.addEventListener('progress', e => { const p = Math.round((e.detail.totalProgress || 0) * 100); st.textContent = p < 100 ? `Loading 3D model ${p}%` : 'Drag to rotate, scroll to zoom'; });
+      m.addEventListener('load', () => { st.textContent = 'Drag to rotate, scroll to zoom'; const im = v.querySelector(':scope > img, :scope > svg'); if (im) im.remove(); v.classList.remove('empty'); });
+      m.addEventListener('error', () => { st.textContent = 'The 3D model could not load here'; });
+      v.insertBefore(m, v.querySelector('.tag'));
+    }).catch(() => { st.textContent = 'The 3D viewer could not load here'; });
+  };
+  document.querySelectorAll('.viewer[data-model]').forEach(v => {
+    const label = v.dataset.label;
+    if (v.dataset.poster) { const i = new Image(); i.src = v.dataset.poster; i.alt = label; v.appendChild(i); }
+    else { v.classList.add('empty'); v.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" viewBox="0 0 120 80"><use href="#${v.dataset.icon||'gear'}"/></svg>`); }
+    const tag = document.createElement('div'); tag.className = 'tag';
+    const s = document.createElement('span'); s.textContent = label;
+    tag.append(s); v.appendChild(tag);
+  });
+
+  // lightbox
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.gal button').forEach(b => b.addEventListener('click', () => {
+    lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt;
+    if (lb.showModal) lb.showModal();
+  }));
+  lb.querySelector('button').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  // perimeter shear bars
+  const pst = [['C9 skin, 1 in H80 foam',8869,0],['C11 skin, 1 in H80 foam',5799,0],['C9 skin, 1 in balsa',16259,1],['C9 skin, 1/2 in balsa',17684,1]];
+  const pmax = Math.max(...pst.map(p => p[1]));
+  const pb = document.getElementById('pstbars');
+  if (pb) pb.innerHTML = pst.map(p => `<div class="bar ${p[2]?'balsa':''}"><span>${p[0]}</span><span class="tr"><span class="fl" style="display:block;width:${(p[1]/pmax*100).toFixed(1)}%"></span></span><span class="v">${p[1].toLocaleString('en-US')} N</span></div>`).join('');
+
+  // SolidWorks certifications
+  const sw = [
+    {n:'Certified SOLIDWORKS Design Professional (CSWP)', lvl:'Professional', by:'Issued June 28, 2026 \u00b7 Credly badge', u:'https://www.credly.com/badges/4b0dbdd8-2178-4e40-a800-db5f42a42dda/public_url', s:'CSWP'},
+    {n:'SOLIDWORKS Sheet Metal Professional', lvl:'Professional', by:'Issued December 6, 2026 \u00b7 ID C-9MFEZ72DBP', u:'https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-9MFEZ72DBP', s:'Sheet Metal'},
+    {n:'SOLIDWORKS Drawing Tools Professional', lvl:'Professional', by:'Issued December 5, 2026 \u00b7 ID C-7C9BDMGJKX', u:'https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-7C9BDMGJKX', s:'Drawing Tools'},
+    {n:'Certified SOLIDWORKS Design Associate (CSWA)', lvl:'Associate', by:'Issued June 24, 2026 \u00b7 Credly badge', u:'https://www.credly.com/badges/698e9b19-3eb7-49de-9012-1be2b98dc7b7/public_url', s:'CSWA'},
+    {n:'SOLIDWORKS Additive Manufacturing Associate', lvl:'Associate', by:'Issued December 4, 2026 \u00b7 ID C-RG49UC5NY7', u:'https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-RG49UC5NY7', s:'Additive Mfg.'},
+    {n:'SOLIDWORKS PDM Associate', lvl:'Associate', by:'Issued December 4, 2026 \u00b7 ID C-SK4QRDA96W', u:'https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-SK4QRDA96W', s:'PDM'},
+    {n:'3DSwymer Associate', lvl:'Associate', by:'Issued December 4, 2026 \u00b7 ID C-JVC2TNBHQD', u:'https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-JVC2TNBHQD', s:'3DSwymer'}
+  ];
+  const ml = [
+    {n:'Simscape Onramp', lvl:'Course', by:'MathWorks self-paced course \u00b7 1 hour \u00b7 2 December 2026', s:'Simscape'},
+    {n:'Simulink Onramp', lvl:'Course', by:'MathWorks self-paced course \u00b7 2 hours \u00b7 1 December 2026', s:'Simulink'},
+    {n:'MATLAB Onramp', lvl:'Course', by:'MathWorks self-paced course \u00b7 2 hours \u00b7 30 November 2026', s:'MATLAB'}
+  ];
+  const row = c => `<li><div><strong>${esc(c.n)}</strong><span>${c.lvl!=='Course'?esc(c.lvl)+' \u00b7 ':''}${esc(c.by)}</span></div>${c.u?`<a href="${esc(c.u)}" target="_blank" rel="noopener">Verify \u2197</a>`:''}</li>`;
+  document.getElementById('swlist').innerHTML = sw.map(row).join('');
+  document.getElementById('mllist').innerHTML = ml.map(row).join('');
+
+
+  // balance project pages: move overflow media under the write-up so neither column leaves dead space
+  const balance = pr => {
+    if (pr.dataset.bal || innerWidth < 861) return;
+    const text = pr.children[0], m = pr.querySelector(':scope > .media'); if (!m) return;
+    pr.dataset.bal = 1;
+    m.querySelectorAll(':scope > .btns').forEach(x => text.appendChild(x));
+    const wrap = document.createElement('div'); wrap.className = 'gal below';
+    const h = el => el.getBoundingClientRect().height;
+    for (let i = 0; i < 20 && h(m) > h(text) + 150; i++) {
+      const g = [...m.children].filter(c => c.classList.contains('gal')).pop();
+      const figs = g ? g.querySelectorAll(':scope > figure') : [];
+      const movable = [...m.children].filter(c => !c.matches('p.cap'));
+      if (g && figs.length > 1) wrap.prepend(figs[figs.length - 1]);
+      else if (movable.length > 1) wrap.prepend(movable[movable.length - 1]);
+      else break;
+    }
+    if (h(m) > h(text) + 150) m.querySelectorAll('.gal img').forEach(im => { if (im.closest('.media') === m && m.querySelectorAll('.gal img').length === 1) { im.style.aspectRatio = '4/3'; im.style.objectFit = 'cover'; im.style.height = 'auto'; } });
+    if (!wrap.children.length) return;
+    const n = wrap.querySelectorAll(':scope > figure, :scope > video').length;
+    if (n === 1 && wrap.firstElementChild.tagName === 'FIGURE') {
+      const g = [...m.children].filter(c => c.classList.contains('gal')).pop();
+      const figs = g ? g.querySelectorAll(':scope > figure') : [];
+      if (figs.length > 1) { wrap.prepend(figs[figs.length - 1]); wrap.style.gridTemplateColumns = 'repeat(2, minmax(0,1fr))'; }
+      if (g && g.querySelectorAll(':scope > figure').length === 1) g.firstElementChild.style.gridColumn = '1/-1';
+    } else if (n === 1) { wrap.style.gridTemplateColumns = 'minmax(0,760px)'; wrap.style.justifyContent = 'center'; }
+    if (n >= 2) wrap.style.gridTemplateColumns = `repeat(${Math.min(n, 4)}, minmax(0,1fr))`;
+    const cap = m.querySelector(':scope > p.cap');
+    if (cap && !m.querySelector('video') && wrap.querySelector('video')) { cap.style.gridColumn = '1/-1'; wrap.append(cap); }
+    pr.after(wrap);
+  };
+  // skills explorer
+  const SK = {
+    sw:{n:'SolidWorks', w:'Sheet metal products at BRISK, plus a turbofan and a floor jack built in my own time. Certified up to CSWP.', l:[['BRISK','brisk'],['Turbofan','jet'],['Floor jack','floorjack'],['Certifications','certifications']]},
+    inv:{n:'Autodesk Inventor', w:'Parametric gear train and end effector, resized fast between prints.', l:[['End effector','effector']]},
+    gdt:{n:'GD&T', w:'GD&T and tolerance stack-ups on BRISK sheet metal parts so they fit the same way every run.', l:[['BRISK','brisk']]},
+    fea:{n:'ANSYS FEA', w:'Topology optimization of a printed bottle opener, checked against hand calcs and physical testing.', l:[['Bottle opener','opener']]},
+    ml:{n:'MATLAB', w:'MATLAB, Simulink and Simscape Onramp courses from MathWorks.', l:[['Certifications','certifications']]},
+    py:{n:'Python', w:'Order processing logic that read CSV files and matched the timing of the sorting mechanism.', l:[['End effector','effector']]},
+    sm:{n:'Sheet metal', w:'Redesigned a UL listed fire damper to be cheaper and less wasteful to make, and built shop fixtures from the flat pattern up.', l:[['BRISK','brisk']]},
+    weld:{n:'Welding', w:'Welded the forklift protection barrier I designed for the shop floor.', l:[['BRISK','brisk']]},
+    print:{n:'3D printing', w:'A topology-optimized opener, a two-material TPU and PLA clamp, and a printed gear train.', l:[['Bottle opener','opener'],['Sensor clamp','tempsensor'],['End effector','effector']]}
+  };
+  const skPanel = document.querySelector('.sk-panel');
+  const skBtns = [...document.querySelectorAll('.sk-cols button')];
+  const showSk = (btn) => {
+    const k = SK[btn.dataset.k]; if (!k || btn.getAttribute('aria-selected') === 'true') return;
+    skBtns.forEach(b => b.setAttribute('aria-selected', b === btn));
+    document.getElementById('skname').textContent = k.n;
+    document.getElementById('skwhat').textContent = k.w;
+    document.getElementById('sklinks').innerHTML = k.l.map(([t,h]) => `<a href="#${h}">${esc(t)}</a>`).join('');
+    skPanel.classList.remove('flash'); void skPanel.offsetWidth; skPanel.classList.add('flash');
+  };
+  skBtns.forEach(b => { b.addEventListener('click', () => showSk(b)); b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) showSk(b); }); });
+  if (skBtns.length) showSk(skBtns[0]);
+
+  // banners
+  document.querySelectorAll('.view[data-img]').forEach(v => {
+    const b = document.createElement('div'); b.className = 'banner pic';
+    b.innerHTML = `<img src="${v.dataset.img}" alt="Prem Nayak, Mechanical Engineering Portfolio">`;
+    v.prepend(b);
+  });
+  document.querySelectorAll('.view[data-title]').forEach(v => {
+    const b = document.createElement('div'); b.className = 'banner' + (['home','experience','projects','certifications'].includes(v.dataset.view) ? '' : ' short');
+    if (v.dataset.bg) b.style.backgroundImage = `linear-gradient(rgba(10,16,22,.72),rgba(10,16,22,.58)),url('${v.dataset.bg}')`;
+    b.innerHTML = `<div><h1>${esc(v.dataset.title)}</h1>${v.dataset.sub?`<p>${esc(v.dataset.sub)}</p>`:''}</div>`;
+    v.prepend(b);
+  });
+  const top = document.querySelector('.top');
+  const onScroll = () => top.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // router
+  const views = [...document.querySelectorAll('.view')];
+  const route = () => {
+    const h = location.hash.slice(1);
+    const cur = views.find(v => v.dataset.view === h) || views[0];
+    views.forEach(v => v.hidden = v !== cur);
+    document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === cur.dataset.tab ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+    document.querySelectorAll('video').forEach(v => cur.contains(v) ? v.play().catch(() => {}) : v.pause());
+    cur.querySelectorAll('.viewer[data-model]').forEach(loadViewer);
+    cur.querySelectorAll('.proj').forEach(balance);
+    window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
