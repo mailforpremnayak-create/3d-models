@@ -738,6 +738,7 @@ a.job:hover,a.job:focus-visible{box-shadow:inset 3px 0 0 var(--acc)}
         <div class="chips"><span>FEA</span><span>Topology optimization</span><span>Hand calcs</span><span>Test data</span></div>
       </div>
       <div class="media">
+        <div class="viewer" data-model="bottleopener.html" data-label="Bottle opener model" data-icon="gear"></div>
         <div class="gal big">
           <figure class="wide"><button data-full="assets/img/bo-printed.jpg"><img class="cover" src="assets/img/bo-printed.jpg" alt="The printed topology-optimized opener" loading="lazy" decoding="async"></button><figcaption>The printed opener</figcaption></figure>
           <figure><button data-full="assets/img/bo-topo.jpg"><img src="assets/img/bo-topo.jpg" alt="Topology study, kept versus removed material" loading="lazy" decoding="async"></button><figcaption>Second topology study: yellow kept, blue removed</figcaption></figure>
@@ -934,7 +935,7 @@ a.job:hover,a.job:focus-visible{box-shadow:inset 3px 0 0 var(--acc)}
   }));
 
   // 3D viewers: real spinnable models, loaded when their page opens
-  const GLB = {'index.html':'../Jet_EngineCUT-compressed.glb','pathforge.html':'../pathforge.glb','floorjack1.html':'../floorjack.glb','endeffector.html':'../endeffector.glb'};
+  const GLB = {'index.html':'../Jet_EngineCUT-compressed.glb','pathforge.html':'../pathforge.glb','floorjack1.html':'../floorjack.glb','endeffector.html':'../endeffector.glb','bottleopener.html':'../bottleopener.glb'};
   let mvLoading = null;
   const needMV = () => mvLoading || (mvLoading = new Promise((ok, no) => {
     const sc = document.createElement('script'); sc.type = 'module';
